@@ -754,33 +754,20 @@ async function travelTrip(){
   '朋友们把行囊放在门边，准备把这次路上遇见的惊喜慢慢整理出来。'
 ],6);
  data.travelingVisitorNames=[];save();btn.textContent='小动物旅行团出发';btn.disabled=false;
- const returned=!!(merged.addedG||merged.addedT||merged.addedA);
- const returnLetters=returned?[
-  '亲爱的朋友：\n\n这趟旅程遇见了不少有趣的风景，也收集了一些想与你分享的小东西。希望它们能为你的花园添上一点新鲜的颜色。',
-  '亲爱的朋友：\n\n我们在一条旧街上遇见了手艺人，也在溪边听了好一会儿水声。行囊里装着新发现，心里也记下了几段想慢慢讲给你的故事。',
-  '亲爱的朋友：\n\n这一路没有刻意赶路。我们看了陌生的风景，听了几段有趣的故事，还挑了些小惊喜带回来。等你有空时，再慢慢拆开这些旅途的心意吧。',
-  '亲爱的朋友：\n\n我们原本只打算走到山脚，后来被一间小小的手作铺吸引，多停留了半个下午。店主讲的故事和窗边的光一样，让人舍不得匆匆离开。我们把这段相遇也带回来了。',
-  '亲爱的朋友：\n\n旅途中最喜欢的，不一定是最远的风景。有时只是一座木桥、一只停在芦苇上的蜻蜓，或者陌生人递来的一杯温水。我们把这些细小的好意都记下了。',
-  '亲爱的朋友：\n\n旅行册里又添了几页。有人记下旧街的钟声，有人画了溪边的石头，还有人把闻到的面包香写了下来。我们带回来的东西不算多，但每一样都有自己的来处。',
-  '亲爱的朋友：\n\n这次我们没有把行程排得很满，所以有时间听当地的小动物讲完一个故事，也有时间在雨停后重新走过那条路。慢一点，反而看见了更多。',
-  '亲爱的朋友：\n\n回来的路上，我们重新经过了出发时走过的木桥。景色看起来差不多，心里却多了几段新的记忆。等你翻开旅行册时，也许能找到我们最喜欢的那一页。',
-  '亲爱的朋友：\n\n我们带回了几件小纪念，也带回了一些暂时还说不清的感受。旅途里有热闹的集市，也有独自安静的时刻；这些都算是这次旅行的一部分。',
-  '亲爱的朋友：\n\n有一段路我们走得很慢，因为沿途的野花开得正好。没有发生什么惊天动地的大事，但大家都记得那一小段阳光。希望你也能从我们的故事里，收到一点轻松的心情。'
- ]:[
-  '亲爱的朋友：\n\n我们还在远方慢慢走着，听旅人讲故事，也留心那些值得珍藏的小物。等遇见合适的惊喜，就带回来与你分享。请不必着急，旅途总会有新的见闻。',
-  '亲爱的朋友：\n\n我们还没走到旅程的终点，今天只在小镇停下来歇了歇脚。新的故事还在路上，不用着急，等有了值得分享的发现，我们再给你捎消息。',
-  '亲爱的朋友：\n\n行囊还没装满，我们打算再多走一段路，看看山那边和旧街深处有没有没见过的风景。现在还没有合适的纪念品，不过旅途还在继续。',
-  '亲爱的朋友：\n\n今天我们在一处小镇停留了很久，听人讲了旧桥的来历，也看了雨后的石阶。暂时还没找到想带回去的东西，但这些见闻已经值得写进旅行册。',
-  '亲爱的朋友：\n\n我们还在路上。今天没有遇到特别合适的纪念品，于是决定不为了带东西而勉强挑选。等真正遇见喜欢的东西，再把它带回花园。',
-  '亲爱的朋友：\n\n这趟旅程比想象中慢一些。我们还没找到新的收藏，不过已经认识了几位有趣的旅人，也记下了下次想去看看的地方。',
-  '亲爱的朋友：\n\n今天的收获是一段安静的路、一阵傍晚的风，还有大家坐在屋檐下分享点心的时间。没有新礼物也没关系，旅行本来就不只为了收集东西。',
-  '亲爱的朋友：\n\n我们决定再走一小段路。远处似乎还有一条没去过的街，街角也许有小店，也许什么特别的事都不会发生。我们想亲自去看看再告诉你。',
-  '亲爱的朋友：\n\n行囊仍然轻轻的，旅行册倒是多写了几页。我们先把今天的见闻收好，等旅途继续向前，再看看会不会遇见值得分享的新东西。',
-  '亲爱的朋友：\n\n我们还没有准备好返程，因为有些地方值得多停留一会儿。请放心，我们会照顾好自己；等找到合适的纪念和故事，就再给你捎消息。'
- ];
- // 每次旅行在运行时组合不同句子，而不是整段从固定信件模板中抽取。
- const letter=composeTravelLetter(returned);
- document.getElementById('modal').innerHTML=`<div class="muted">旅行团来信</div><h2>${returned?'朋友们带着见闻回来了':'朋友们还在路上'}</h2><p class="letter">${letter}</p><div class="modal-actions"><button class="action" id="tripOk">好呀</button></div>`;showModal();document.getElementById('tripOk').onclick=closeModal;
+ // 旅行结束后只在按钮下方更新见闻，不弹出确认窗口。
+ // 每次归来都刷新当前任务，让旅途见闻自然融入后续的小任务。
+ if(data.state)makeTasks();
+ try{renderAll()}catch(e){console.error('旅行归来后刷新花园失败：',e)}
+ data.travelingVisitorNames=[];save();
+ status.textContent=chooseFreshReply('travel_return_status_new',[
+  '朋友们带着新的见闻回来了，花园里也多了些值得期待的小惊喜。',
+  '旅行团回到熟悉的小路上，背包里装着新发现，大家也想慢慢把故事讲出来。',
+  '远方的风暂时停在花园门口。朋友们已经回来，一些旅途中的细节还在旅行册里等着被翻开。',
+  '熟悉的花草映入眼帘，朋友们终于回家了。这趟旅程留下了几件新东西，也留下不少故事。',
+  '旅行团回来了！有人惦记着沿途的风景，有人记得一间小店，大家都带回了自己的小小收获。',
+  '朋友们把行囊放在门边，准备把这次路上遇见的惊喜慢慢整理出来。'
+ ],6);
+ btn.textContent='小动物旅行团出发';btn.disabled=false;save();
 }
 function renderTasks(){document.querySelectorAll('#states button').forEach(b=>b.classList.toggle('selected',b.dataset.state===data.state));let intro=data.state==='sleep'?'这里是睡前的小步骤：先安顿好手机，再让身体松下来，最后就可以关灯休息。无需全做，也不用为了打卡耽误睡觉。':data.state?'给你准备了几件轻轻的小事。做不了的话，换一个就好。':'先选一个状态，我再给你准备小任务。';document.getElementById('taskIntro').textContent=intro;document.getElementById('progressBar').style.width=(data.completed%3)/3*100+'%';document.getElementById('progressText').textContent=`本轮已完成 ${data.completed%3} / 3 件小事。完成三件，就会收到一份礼物。`;let list=document.getElementById('taskList');if(!data.state){list.innerHTML='<div class="empty">没有需要完成的事。<br>先选上面最接近你现在状态的一项吧。</div>';return}list.innerHTML=tasks.length?tasks.map((t,i)=>`<div class="task-row"><div class="task-copy"><strong>${t[0]}</strong><small>${t[1]}${data.state==='sleep'&&i===tasks.length-1?' 点下后就可以直接去做，不必回来打卡。':''}</small></div><button data-done="${i}">${data.state==='sleep'&&i===tasks.length-1?'晚安，去做吧':'我做到了'}</button></div>`).join(''):'<div class="empty">今天这些小任务已经完成啦。<br>可以休息一下，明天会有新的任务。</div>';list.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>completeTask(Number(b.dataset.done)))}
 function makeTasks(){
