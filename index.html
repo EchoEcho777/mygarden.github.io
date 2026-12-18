@@ -7,13 +7,37 @@
 </style></head>
 <body><main class="app"><header class="top"><div><div class="brand">My Garden</div><div class="sub">A SMALL PLACE TO GROW</div></div><div class="date" id="todayLabel"></div></header>
 <nav class="tabs"><button class="active" data-view="garden">花园</button><button data-view="tasks">小小任务</button><button data-view="collection">礼物图鉴</button><button data-view="calendar">我的故事</button></nav>
-<section class="view active" id="garden"><div class="scene" id="scene"><div class="garden-building" role="status" aria-live="polite"><span class="building-flower" aria-hidden="true">✿</span><strong>给自己留一小片温柔的地方</strong><span>这里不必立刻变得完美。先从一片草地、一缕阳光开始，慢慢把喜欢的东西放进来。</span><button class="action" type="button" data-build-garden>建造我的花园</button></div></div><div class="scene-caption"><span id="timeMood">今日的花园</span><span>慢慢来就好</span></div><p class="time-hint" style="padding:0 4px">按住花园里的礼物，就能把它拖到喜欢的位置。</p><div class="time-control"><label for="gardenTimeSelect">花园时光</label><select id="gardenTimeSelect" aria-label="选择花园时段"><option value="auto">跟随当地时间</option><option value="dawn">清晨</option><option value="morning">上午</option><option value="noon">正午</option><option value="afternoon">午后</option><option value="dusk">傍晚</option><option value="night">夜晚</option><option value="deepnight">深夜</option></select><span class="time-hint" id="timeHint">天空会随着你设备的当地时间变化。</span></div><div class="paper-card"><h2 class="section-title">小动物们旅行团</h2><p class="muted">朋友们出发去旅行啦。回来时，也许会带来新的礼物、新的故事和新的见闻。</p><button class="action" id="travelBtn">小动物旅行团出发</button><p class="note" id="travelStatus">远方的风捎来消息，朋友们也许正把旅途中的惊喜装进行囊。</p></div><div class="paper-card"><h2 class="section-title">花园里的小伙伴</h2><p class="muted" id="visitorText">今天的花园很安静，也许有朋友会来坐坐。</p><div class="garden-items" id="visitors"></div><div class="modal-actions"><button class="action" id="inviteBtn">邀请一位朋友</button><button id="decorateBtn">布置花园</button></div></div><div class="paper-card"><h2 class="section-title">我的收纳柜</h2><p class="muted">还留在你身边的礼物，会安静地收在这里。喜欢哪一件，再把它请到花园里；不必一次整理完。</p><div class="garden-items" id="pocket"></div></div></section>
+<section class="view active" id="garden"><div class="scene" id="scene"><div class="garden-building" role="status" aria-live="polite"><span class="building-flower" aria-hidden="true">✿</span><strong>给自己留一小片温柔的地方</strong><span>这里不必立刻变得完美。先从一片草地、一缕阳光开始，慢慢把喜欢的东西放进来。</span><button class="action" type="button" data-build-garden onclick="buildGardenNow(this)">建造我的花园</button></div></div><div class="scene-caption"><span id="timeMood">今日的花园</span><span>慢慢来就好</span></div><p class="time-hint" style="padding:0 4px">按住花园里的礼物，就能把它拖到喜欢的位置。</p><div class="time-control"><label for="gardenTimeSelect">花园时光</label><select id="gardenTimeSelect" aria-label="选择花园时段"><option value="auto">跟随当地时间</option><option value="dawn">清晨</option><option value="morning">上午</option><option value="noon">正午</option><option value="afternoon">午后</option><option value="dusk">傍晚</option><option value="night">夜晚</option><option value="deepnight">深夜</option></select><span class="time-hint" id="timeHint">天空会随着你设备的当地时间变化。</span></div><div class="paper-card"><h2 class="section-title">小动物们旅行团</h2><p class="muted">朋友们出发去旅行啦。回来时，也许会带来新的礼物、新的故事和新的见闻。</p><button class="action" id="travelBtn">小动物旅行团出发</button><p class="note" id="travelStatus">远方的风捎来消息，朋友们也许正把旅途中的惊喜装进行囊。</p></div><div class="paper-card"><h2 class="section-title">花园里的小伙伴</h2><p class="muted" id="visitorText">今天的花园很安静，也许有朋友会来坐坐。</p><div class="garden-items" id="visitors"></div><div class="modal-actions"><button class="action" id="inviteBtn" type="button" onclick="myGardenInviteClick()">邀请一位朋友</button><button id="decorateBtn">布置花园</button></div></div><div class="paper-card"><h2 class="section-title">我的收纳柜</h2><p class="muted">还留在你身边的礼物，会安静地收在这里。喜欢哪一件，再把它请到花园里；不必一次整理完。</p><div class="garden-items" id="pocket"></div></div></section>
 <section class="view" id="tasks"><div class="paper-card"><h2 class="section-title">先看看，你现在是什么状态？</h2><p class="muted">选一个最接近的就好。任务可以随时更换，不需要解释原因。</p><div class="status-grid" id="states"><button data-state="bed">🛏️<br>躺在床上，不太想动</button><button data-state="sleep">🌙<br>躺在床上，准备睡觉</button><button data-state="sit">☕<br>能坐起来，但不想走动</button><button data-state="room">🌿<br>可以在房间里走动</button><button data-state="out">☁️<br>我现在在外面</button></div></div><div class="paper-card"><h2 class="section-title">今天的小小任务</h2><p class="muted" id="taskIntro">选好状态后，我会给你一些轻轻的建议。</p><div class="progress"><span id="progressBar"></span></div><div class="muted" id="progressText">完成三件小事，就能收到一份礼物。</div><div id="taskList"></div><div class="modal-actions"><button id="newTasks">换一组任务</button></div><p class="note">可以随时换一组任务，不需要解释原因。完成三件小事后，朋友就会送来一份礼物。</p></div></section>
 <section class="view" id="collection"><div class="paper-card"><h2 class="section-title">礼物图鉴</h2><p class="muted">每一份礼物都有自己的小故事。收藏不需要集齐，也没有期限。</p><div class="muted" id="collectionCount"></div></div><div class="grid" id="giftGrid"></div></section>
 <section class="view" id="calendar"><div class="paper-card"><div class="month-head"><button id="prevMonth">‹</button><h2 class="section-title" id="monthTitle">花园手记</h2><button id="nextMonth">›</button></div><div class="calendar" id="calendarGrid"></div></div><div class="paper-card"><h2 class="section-title" id="dayTitle">花园手记</h2><div id="dayDetails" class="muted">翻到某一天，看看那时的你来过这里、做过什么，或收到过怎样的心意。每一页都算数。</div></div></section>
 <div class="footer">My Garden · 不必每天来，也不会错过什么。</div></main>
 <div class="modal-back" id="modalBack"><div class="modal" id="modal"></div></div>
 <script>
+// Invite-button emergency route: register before the rest of the app initializes.
+// This isolates invitation clicks from travel widgets and later initialization handlers.
+document.addEventListener('click', function(event) {
+  const inviteButton = event.target && event.target.closest ? event.target.closest('#inviteBtn') : null;
+  if (!inviteButton) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  try {
+    if (typeof inviteGardenFriend !== 'function') throw new Error('邀请函数尚未加载');
+    inviteGardenFriend();
+  } catch (err) {
+    console.error('My Garden：邀请按钮执行失败', err);
+    const back = document.getElementById('modalBack');
+    const modal = document.getElementById('modal');
+    if (back && modal) {
+      modal.innerHTML = '<div class="muted">花园小提醒</div><h2>邀请暂时遇到一点问题</h2><p class="letter">邀请没有完成。错误信息：' + String(err && err.message || err).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])) + '</p><div class="modal-actions"><button class="action" id="inviteEarlyErrorOk">知道啦</button></div>';
+      back.classList.add('show');
+      const ok = document.getElementById('inviteEarlyErrorOk');
+      if (ok) ok.onclick = () => back.classList.remove('show');
+    } else {
+      alert('邀请窗口组件未加载，请刷新页面后重试。');
+    }
+  }
+}, true);
 const gifts=[
 {id:'seed',name:'薰衣草种子',art:'🪻',desc:'一小包来自南方的种子。把它种在阳光照得到的地方，剩下的交给时间。',kind:'plant',source:"一只在南方种子铺挑选礼物的小狐狸",story:'“我路过一片紫色的田野，想起你或许也会喜欢这份安静。——小狐狸”'},
 {id:'stone',name:'池边的月亮石',art:'🌙',desc:'一颗被水磨得温润的小石头，放在池塘边，晚上会显得格外柔和。',kind:'decor',source:"一只常在池塘边散步的灰色小动物",story:'“它不是宝石，只是我散步时捡到的一块好看的石头。但我想把它送给你。”'},
@@ -346,7 +370,7 @@ const TRAVEL_PACK={
  }
 };
 
-const defaultState={state:null,completed:0,owned:[],placed:[],events:{},lastVisit:null,visitors:[],activeVisitors:[],grown:{},dailyDone:{},taskDay:null};let data=load(),tasks=[],month=new Date(),selectedDay=iso(new Date()),giftUnlocked=false;function load(){try{let d={...defaultState,...JSON.parse(localStorage.getItem('myGardenSave')||'{}')};if(!d.dailyDone)d.dailyDone={};if(d.taskDay!==iso(new Date())){d.taskDay=iso(new Date());d.dailyDone[d.taskDay]=[]}return d}catch(e){return {...defaultState,taskDay:iso(new Date()),dailyDone:{[iso(new Date())]:[]}}}}function todayDone(){const key=iso(new Date());if(data.taskDay!==key){data.taskDay=key;data.dailyDone[key]=[];tasks=[];save()}data.dailyDone[key]??=[];return data.dailyDone[key]}function save(){try{localStorage.setItem('myGardenSave',JSON.stringify(data));return true}catch(e){console.warn('My Garden：当前浏览环境无法写入本地存储，页面仍可继续显示。',e);return false}}function iso(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}function record(type,text){const d=iso(new Date());data.events[d]??=[];data.events[d].push({type,text,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});save()}function dispositionInfo(id){return (data.giftDisposition||{})[id]||{count:0,lastDate:null}}function uniqueGift(){const today=new Date();const ownedIds=new Set((data.owned||[]).map(o=>o.id));const placedIds=new Set(data.placed||[]);const pool=gifts.filter(g=>{/* 图鉴里已有的礼物绝不重复赠送；摆在花园里的礼物也绝不重复。只有退还或丢弃后，才按冷却规则重新进入赠礼池。 */if(ownedIds.has(g.id)||placedIds.has(g.id))return false;const h=dispositionInfo(g.id);if(h.count>=3)return false;if(h.lastDate){const elapsed=(today-new Date(h.lastDate+'T00:00:00'))/86400000;if(elapsed<3)return false;}return true});return pool.length?pool[Math.floor(Math.random()*pool.length)]:null}
+const defaultState={state:null,completed:0,owned:[],placed:[],events:{},lastVisit:null,visitors:[],activeVisitors:[],grown:{},dailyDone:{},taskDay:null,gardenBuilt:false};let data=load(),tasks=[],month=new Date(),selectedDay=iso(new Date()),giftUnlocked=false;function load(){try{const raw=localStorage.getItem('myGardenSave');const saved=raw?JSON.parse(raw):{};let d={...defaultState,...saved};/* 旧版本会在打开页面时自动绘制花园；为已有存档做一次兼容迁移，只有全新存档才保持未建造状态。 */if(raw&&saved.gardenBuilt===undefined)d.gardenBuilt=true;if(!d.dailyDone)d.dailyDone={};if(d.taskDay!==iso(new Date())){d.taskDay=iso(new Date());d.dailyDone[d.taskDay]=[]}return d}catch(e){return {...defaultState,taskDay:iso(new Date()),dailyDone:{[iso(new Date())]:[]}}}}function todayDone(){const key=iso(new Date());if(data.taskDay!==key){data.taskDay=key;data.dailyDone[key]=[];tasks=[];save()}data.dailyDone[key]??=[];return data.dailyDone[key]}function save(){try{localStorage.setItem('myGardenSave',JSON.stringify(data));return true}catch(e){console.warn('My Garden：当前浏览环境无法写入本地存储，页面仍可继续显示。',e);return false}}function iso(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}function record(type,text){const d=iso(new Date());data.events[d]??=[];data.events[d].push({type,text,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});save()}function dispositionInfo(id){return (data.giftDisposition||{})[id]||{count:0,lastDate:null}}function uniqueGift(){const today=new Date();const ownedIds=new Set((data.owned||[]).map(o=>o.id));const placedIds=new Set(data.placed||[]);const pool=gifts.filter(g=>{/* 图鉴里已有的礼物绝不重复赠送；摆在花园里的礼物也绝不重复。只有退还或丢弃后，才按冷却规则重新进入赠礼池。 */if(ownedIds.has(g.id)||placedIds.has(g.id))return false;const h=dispositionInfo(g.id);if(h.count>=3)return false;if(h.lastDate){const elapsed=(today-new Date(h.lastDate+'T00:00:00'))/86400000;if(elapsed<3)return false;}return true});return pool.length?pool[Math.floor(Math.random()*pool.length)]:null}
 const defaultSource='一位不愿透露姓名、但有明确来历的小动物朋友';
 function storyForGift(g){
  const n=g.name||'这件小物', src=g.source||defaultSource, type=g.artType||g.kind||'';
@@ -511,6 +535,22 @@ function renderScene(){
  const period=gardenPeriod();document.getElementById('timeMood').textContent=periodLabel(period);const select=document.getElementById('gardenTimeSelect');if(select&&select.value!==(data.gardenTimeMode||'auto'))select.value=data.gardenTimeMode||'auto';const hint=document.getElementById('timeHint');if(hint)hint.textContent=(data.gardenTimeMode||'auto')==='auto'?'天空会随着你设备的当地时间变化。':'现在由你为花园选定了时段；选择“跟随当地时间”即可恢复自动变化。'
 }
 
+// 先初始化动物朋友列表，避免旅行数据回调在初始化期间访问到尚未初始化的 const。
+const visitorFriends=[
+ {name:'赤尾小狐狸',species:'fox',mood:'刚从旧城的面包铺回来，尾巴尖还沾着一点麦粉。',accept:'小狐狸读完邀请，耳朵一下竖了起来。它说，正好想找个安静的地方歇脚，愿意来花园坐一会儿。',decline:'小狐狸在石板路尽头遇见了老朋友，答应陪对方走完最后一段路。它托我告诉你：不是不想来，改天一定再来看看。',line:'它把尾巴收在身边，正好奇地打量花草。'},
+ {name:'棕色兔子',species:'rabbit',mood:'今天在篱笆边找到了几片形状很特别的叶子。',accept:'棕兔把叶子小心夹在前爪间，听说你在邀请它，便高兴地跳了过来。它想坐一会儿，也想看看花园最近有没有新变化。',decline:'棕兔今天答应帮邻居照看一小块菜地，暂时走不开。它把一片漂亮叶子放在门边，约好下次再来。',line:'它蹲在花丛旁，认真研究一片叶子的纹路。'},
+ {name:'灰羽小鸟',species:'bird',mood:'刚刚飞过一片河湾，正在找个地方整理羽毛。',accept:'灰羽小鸟在花园上方绕了一小圈，认出这里有熟悉的树影，便落在石径旁。它想把河湾的风声讲给你听。',decline:'灰羽小鸟还要赶在天色暗下来前，把一封信送到山那边。它朝花园方向轻轻叫了一声，说等送完信就再来。',line:'它停在小路边，时不时偏头听听风声。'},
+ {name:'带麻绳的小刺猬',species:'hedgehog',mood:'带着一小段麻绳，刚从村里的手工铺出来。',accept:'刺猬先生把麻绳卷好放进小包，慢慢走进花园。它不急着说话，只想在长椅附近坐一会儿，看看光落在石头上的样子。',decline:'刺猬先生答应帮手艺人把几只小木盒送到集市，今天的路程比想象中长。它记下了你的邀请，等忙完再来拜访。',line:'它在长椅旁停下，安静地闻闻花香。'},
+ {name:'溪边老乌龟',species:'turtle',mood:'沿着小溪慢慢走了一上午，壳上还留着几滴水。',accept:'老乌龟听完邀请，没有急着回答，只慢慢点了点头。它沿着小径走进花园，说这里的池塘让它想起了小时候住过的地方。',decline:'老乌龟今天要在日落前回到溪边，那里有一块它每次旅行都会经过的暖石头。它向你道谢，说下次路过时会来坐坐。',line:'它在池塘边停下，像是在认出水面熟悉的光。'},
+ {name:'海边来的水獭',species:'otter',mood:'从海边回来，带着潮汐和盐风的故事。',accept:'水獭听到邀请，开心地拍了拍随身的小布包，沿着小路来到花园。它想告诉你海边新开了一家玻璃工坊，不过此刻先想歇歇脚。',decline:'水獭约好把捡到的漂木送回海岸边的工坊，怕晚了师傅就收摊。它说等下次回来，一定给你讲讲海潮退去后的沙滩。',line:'它靠近池塘坐下，像是终于听见了熟悉的水声。'},
+ {name:'戴围巾的绵羊',species:'sheep',mood:'刚从织布作坊出来，围巾上还缠着一根细线。',accept:'绵羊姑娘把线头藏好，带着一点点羞涩来到花园。她说今天不想赶路，只想看看花、坐坐，再把作坊里的小故事讲给你听。',decline:'绵羊姑娘正在赶一条答应送给朋友的围巾，今天还差最后几针。她舍不得放下手里的活儿，但认真把你的邀请收进了心里。',line:'它把围巾理整齐，安安静静地看着花园。'},
+ {name:'带旅行册的浣熊',species:'raccoon',mood:'刚在集市翻到一本旧旅行册，心里装着好多故事。',accept:'浣熊把旅行册夹在胳膊下，立刻答应来看看。它走进花园后，先四处瞧了瞧，似乎已经发现了几个值得讲述的小细节。',decline:'浣熊答应摊主帮忙把最后几只木箱搬回仓房，忙完时集市就要收摊了。它让你替它留一个故事的位置，下次来时慢慢讲。',line:'它坐在石径边翻着旅行册，偶尔抬头看看周围。'},
+ {name:'白兔',species:'rabbit',palette:{fur:'#f0e9df',light:'#fffaf2',edge:'#a99b8e'},mood:'清晨从山坡的白花丛经过，耳边还沾着一点露水。',accept:'白兔轻轻抖掉耳尖的露水，听见你的邀请后，便沿着石径小跑过来。它想看看池塘里的睡莲，也想在暖和的石头旁坐一会儿。',decline:'阿霜答应陪年幼的兔子们找到回家的路，今天不能久留。它把一声轻轻的问候托给风，约好改天再来。',line:'它在浅色花丛旁停下，鼻尖轻轻动着。'},
+ {name:'旧车站来的浣熊',species:'raccoon',mood:'刚从旧车站附近回来，口袋里装着一枚磨圆的小纽扣。',accept:'旧车站来的浣熊把那枚小纽扣收好，欣然接受了邀请。它说旧车站的钟今天慢了几分钟，不过这正好让它有时间来花园坐坐。',decline:'斑点答应帮旧车站的杂货店整理一箱明信片，眼下还走不开。它记下了花园的位置，等忙完再来听池塘边的风声。',line:'它在小路边坐下，好奇地端详着一片落叶。'},
+ {name:'蓝翅小鸟',species:'bird',mood:'刚飞过葡萄园，带回几声远处村庄的钟响。',accept:'蓝翅小鸟落在花园边的矮枝上，抖了抖蓝灰色的翅膀。它愿意留下片刻，把路上听见的钟声和风声讲给你听。',decline:'蓝翅小鸟还要把一小段口信送过河，趁风向合适得赶紧出发。它朝你轻轻鸣叫，答应下次再来。',line:'它停在枝头，时不时朝池塘望去。'},
+ {name:'寻找细枝的小刺猬',species:'hedgehog',mood:'正在找一种适合做秋日挂饰的细枝。',accept:'小刺猬把挑来的细枝放在脚边，答应进来歇一歇。它想看看花园里有没有适合做小挂饰的自然材料，但会先问过你。',decline:'小刺猬还差几根细枝就能完成答应朋友的挂饰，只好先把今天的邀请收好。它说等手工做完，会带着新故事来拜访。',line:'它靠着长椅坐好，把细枝整齐地放在一旁。'}
+ ]
+
 function mergeTravelPack(pack){
  let addedG=0,addedT=0,addedA=0;
  if(pack&&Array.isArray(pack.animals)){data.discoveredAnimals??=[];for(const a of pack.animals){if(a&&a.id&&a.name&&a.species&&!data.discoveredAnimals.some(x=>x.id===a.id)&&!visitorFriends.some(x=>x.id===a.id)){const friend={...a};visitorFriends.push(friend);data.discoveredAnimals.push(friend);addedA++;}}}
@@ -520,6 +560,14 @@ function mergeTravelPack(pack){
 }
 async function travelTrip(){
  const btn=document.getElementById('travelBtn'),status=document.getElementById('travelStatus');if(btn.disabled)return;btn.disabled=true;btn.textContent='小动物旅行团在路上……';
+ // 每次出发都随机挑选一部分当前不在花园做客的朋友旅行；其他朋友留在家中，旅途中仍可邀请。
+ const alreadyVisiting=new Set(activeGardenVisitors().map(v=>v.name));
+ const eligible=visitorFriends.filter(f=>!alreadyVisiting.has(f.name));
+ const shuffled=[...eligible].sort(()=>Math.random()-0.5);
+ const tripCount=Math.min(shuffled.length, Math.max(1, Math.ceil(shuffled.length*0.35)));
+ const tripPool=shuffled.slice(0,tripCount);
+ data.travelingVisitorNames=tripPool.map(f=>f.name);save();
+ status.textContent=`旅行团已经出发！这次有 ${tripPool.length} 位朋友去旅行，其他朋友仍留在花园，可以继续邀请。`;
  const journeyStages=[
   '旅行团从集合点出发，沿着林间小路慢慢前进……',
   '朋友们在溪边歇了歇脚，听见草丛里传来细碎的动静。',
@@ -536,7 +584,7 @@ async function travelTrip(){
  const merged=mergeTravelPack(result||TRAVEL_PACK);
  if(merged.addedG||merged.addedT||merged.addedA){record('travel',`小动物们旅行归来：认识 ${merged.addedA} 位新朋友，新增 ${merged.addedG} 件礼物、${merged.addedT} 个任务。`);save();if(data.state)makeTasks();try{renderAll()}catch(e){console.error('My Garden 初始化失败：',e);const scene=document.getElementById('scene');if(scene&&!scene.innerHTML){try{scene.innerHTML=sceneSVG()}catch(sceneError){console.error('花园绘制失败：',sceneError);scene.innerHTML='<div class="empty">花园暂时没有加载出来。请刷新页面重试；如果仍然空白，请把浏览器控制台中的错误发给我。</div>'}}}}
  status.textContent=merged.addedG||merged.addedT?'朋友们带着新的见闻回来了，花园里也多了些值得期待的小惊喜。':'朋友们还在路上搜寻新奇的故事与珍贵小物，等下一阵风带来消息吧。';
- btn.textContent='小动物旅行团出发';btn.disabled=false;
+ data.travelingVisitorNames=[];save();btn.textContent='小动物旅行团出发';btn.disabled=false;
  document.getElementById('modal').innerHTML=`<div class="muted">旅行团来信</div><h2>${merged.addedG||merged.addedT||merged.addedA?'朋友们带着见闻回来了':'朋友们还在路上'}</h2><p class="letter">${merged.addedG||merged.addedT?'亲爱的朋友：\n\n这趟旅程遇见了不少有趣的风景，也收集了一些想与你分享的小东西。希望它们能为你的花园添上一点新鲜的颜色。':'亲爱的朋友：\n\n我们还在远方慢慢走着，听旅人讲故事，也留心那些值得珍藏的小物。等遇见合适的惊喜，就带回来与你分享。请不必着急，旅途总会有新的见闻。'}</p><div class="modal-actions"><button class="action" id="tripOk">好，去看看</button></div>`;showModal();document.getElementById('tripOk').onclick=closeModal;
 }
 function renderTasks(){document.querySelectorAll('#states button').forEach(b=>b.classList.toggle('selected',b.dataset.state===data.state));let intro=data.state==='sleep'?'这里是睡前的小步骤：先安顿好手机，再让身体松下来，最后就可以关灯休息。无需全做，也不用为了打卡耽误睡觉。':data.state?'给你准备了几件轻轻的小事。做不了的话，换一个就好。':'先选一个状态，我再给你准备小任务。';document.getElementById('taskIntro').textContent=intro;document.getElementById('progressBar').style.width=(data.completed%3)/3*100+'%';document.getElementById('progressText').textContent=`本轮已完成 ${data.completed%3} / 3 件小事。完成三件，就会收到一份礼物。`;let list=document.getElementById('taskList');if(!data.state){list.innerHTML='<div class="empty">没有需要完成的事。<br>先选上面最接近你现在状态的一项吧。</div>';return}list.innerHTML=tasks.length?tasks.map((t,i)=>`<div class="task-row"><div class="task-copy"><strong>${t[0]}</strong><small>${t[1]}${data.state==='sleep'&&i===tasks.length-1?' 点下后就可以直接去做，不必回来打卡。':''}</small></div><button data-done="${i}">${data.state==='sleep'&&i===tasks.length-1?'晚安，去做吧':'我做到了'}</button></div>`).join(''):'<div class="empty">今天这些小任务已经完成啦。<br>可以休息一下，明天会有新的任务。</div>';list.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>completeTask(Number(b.dataset.done)))}
@@ -672,47 +720,40 @@ function dismissVisitor(id){const visitor=(data.activeVisitors||[]).find(v=>v.id
 function renderVisitors(){const box=document.getElementById('visitors');const live=activeGardenVisitors();box.innerHTML=live.length?live.map(v=>`<div class="visitor-card">${visitorArt(v,0)}<div class="visitor-copy"><strong>${v.name}来花园坐坐</strong><small>${v.sceneLine||'它正在花园里慢慢看看，歇一会儿再回去。'}</small></div><button class="visitor-dismiss" data-dismiss-visitor="${v.id}">送客</button></div>`).join(''):'';box.querySelectorAll('[data-dismiss-visitor]').forEach(b=>b.onclick=()=>dismissVisitor(b.dataset.dismissVisitor));if(!live.length&&(!document.getElementById('visitorText').textContent||document.getElementById('visitorText').textContent.includes('来坐坐')))document.getElementById('visitorText').textContent='今天的花园很安静。朋友们各自忙着生活，也许一会儿就会有谁来坐坐。'}
 function openOwnedGiftStory(g){document.getElementById('modal').innerHTML=`<div class="big-art">${giftIllustration(g,true)}</div><h2>${g.name}</h2><p class="muted">${g.desc}</p><p class="muted"><strong>送礼的朋友：</strong>${g.source}</p><div class="paper-card letter">${g.story}</div><div class="modal-actions"><button class="action" id="storyClose">收好这段回忆</button><button id="storyThank">向朋友道谢</button><button id="storyReturn">退还给朋友</button><button id="storyDiscard">丢弃礼物</button></div>`;showModal();document.getElementById('storyClose').onclick=closeModal;document.getElementById('storyThank').onclick=()=>thankGift(g);document.getElementById('storyReturn').onclick=()=>confirmDisposition(g,'return');document.getElementById('storyDiscard').onclick=()=>confirmDisposition(g,'discard')}
 function renderCalendar(){let y=month.getFullYear(),m=month.getMonth();document.getElementById('monthTitle').textContent=`${y}年 ${m+1}月`;let first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),grid=document.getElementById('calendarGrid');grid.innerHTML=['日','一','二','三','四','五','六'].map(x=>`<div>${x}</div>`).join('');for(let i=0;i<first;i++)grid.innerHTML+='<div></div>';for(let d=1;d<=days;d++){let key=iso(new Date(y,m,d)),has=(data.events[key]||[]).length;grid.innerHTML+=`<button class="${has?'has':''} ${key===selectedDay?'chosen':''}" data-day="${key}">${d}${has?' ·':''}</button>`}grid.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{selectedDay=b.dataset.day;renderCalendar()});document.getElementById('dayTitle').textContent=selectedDay+' 的小记忆';let ev=data.events[selectedDay]||[];document.getElementById('dayDetails').innerHTML=ev.length?'<ul class="detail-list">'+ev.map(e=>`<li>${e.time||''} ${e.text}</li>`).join('')+'</ul>':'这一天暂时没有留下手记。空白也属于故事的一部分，不必补写，也不用为没有来过的日子解释。'}
-function renderAll(){try{renderScene()}catch(err){console.error('My Garden：花园绘制失败',err);const box=document.getElementById('scene');if(box){try{box.innerHTML=sceneSVG();enableRabbitDragging(box.querySelector('svg'))}catch(fallbackErr){console.error('My Garden：备用花园绘制也失败',fallbackErr);box.innerHTML='<div class="garden-building" role="status" aria-live="polite"><button class="action" type="button" data-build-garden>建造我的花园</button></div>'}}}try{renderTasks()}catch(err){console.error('My Garden：任务区加载失败',err)}try{renderCollection()}catch(err){console.error('My Garden：礼物图鉴加载失败',err)}try{renderPocket()}catch(err){console.error('My Garden：收纳柜加载失败',err)}try{renderVisitors()}catch(err){console.error('My Garden：访客区加载失败',err)}try{renderCalendar()}catch(err){console.error('My Garden：日历加载失败',err)}const label=document.getElementById('todayLabel');if(label)label.textContent=new Date().toLocaleDateString('zh-CN',{month:'short',day:'numeric',weekday:'short'})}
-document.getElementById('gardenTimeSelect').value=data.gardenTimeMode||'auto';document.getElementById('gardenTimeSelect').addEventListener('change',e=>{data.gardenTimeMode=e.target.value;save();renderScene()});
-// 提前绑定建造按钮：即使后续某段初始化代码出错，按钮也仍然可用。
-const earlyBuildButton=document.querySelector('[data-build-garden]');if(earlyBuildButton)earlyBuildButton.addEventListener('click',()=>buildGardenNow(earlyBuildButton));document.addEventListener('click',e=>{const button=e.target.closest('[data-build-garden]');if(button&&button!==earlyBuildButton)buildGardenNow(button);});
-let observedLocalDate=iso(new Date());setInterval(()=>{const now=new Date(),localDate=iso(now);if((data.gardenTimeMode||'auto')==='auto')renderScene();if(localDate!==observedLocalDate){observedLocalDate=localDate;month=new Date(now.getFullYear(),now.getMonth(),1);selectedDay=localDate;todayDone();renderAll()}},60000);
-document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.view));if(b.dataset.view==='calendar')renderCalendar()});document.querySelectorAll('#states button').forEach(b=>b.onclick=()=>{data.state=b.dataset.state;save();makeTasks();renderTasks()});document.getElementById('newTasks').onclick=()=>{makeTasks();renderTasks()};document.getElementById('travelBtn').onclick=travelTrip;document.getElementById('prevMonth').onclick=()=>{month.setMonth(month.getMonth()-1);renderCalendar()};document.getElementById('nextMonth').onclick=()=>{month.setMonth(month.getMonth()+1);renderCalendar()};const visitorFriends=[
- {name:'赤尾小狐狸',species:'fox',mood:'刚从旧城的面包铺回来，尾巴尖还沾着一点麦粉。',accept:'小狐狸读完邀请，耳朵一下竖了起来。它说，正好想找个安静的地方歇脚，愿意来花园坐一会儿。',decline:'小狐狸在石板路尽头遇见了老朋友，答应陪对方走完最后一段路。它托我告诉你：不是不想来，改天一定再来看看。',line:'它把尾巴收在身边，正好奇地打量花草。'},
- {name:'棕色兔子',species:'rabbit',mood:'今天在篱笆边找到了几片形状很特别的叶子。',accept:'棕兔把叶子小心夹在前爪间，听说你在邀请它，便高兴地跳了过来。它想坐一会儿，也想看看花园最近有没有新变化。',decline:'棕兔今天答应帮邻居照看一小块菜地，暂时走不开。它把一片漂亮叶子放在门边，约好下次再来。',line:'它蹲在花丛旁，认真研究一片叶子的纹路。'},
- {name:'灰羽小鸟',species:'bird',mood:'刚刚飞过一片河湾，正在找个地方整理羽毛。',accept:'灰羽小鸟在花园上方绕了一小圈，认出这里有熟悉的树影，便落在石径旁。它想把河湾的风声讲给你听。',decline:'灰羽小鸟还要赶在天色暗下来前，把一封信送到山那边。它朝花园方向轻轻叫了一声，说等送完信就再来。',line:'它停在小路边，时不时偏头听听风声。'},
- {name:'带麻绳的小刺猬',species:'hedgehog',mood:'带着一小段麻绳，刚从村里的手工铺出来。',accept:'刺猬先生把麻绳卷好放进小包，慢慢走进花园。它不急着说话，只想在长椅附近坐一会儿，看看光落在石头上的样子。',decline:'刺猬先生答应帮手艺人把几只小木盒送到集市，今天的路程比想象中长。它记下了你的邀请，等忙完再来拜访。',line:'它在长椅旁停下，安静地闻闻花香。'},
- {name:'溪边老乌龟',species:'turtle',mood:'沿着小溪慢慢走了一上午，壳上还留着几滴水。',accept:'老乌龟听完邀请，没有急着回答，只慢慢点了点头。它沿着小径走进花园，说这里的池塘让它想起了小时候住过的地方。',decline:'老乌龟今天要在日落前回到溪边，那里有一块它每次旅行都会经过的暖石头。它向你道谢，说下次路过时会来坐坐。',line:'它在池塘边停下，像是在认出水面熟悉的光。'},
- {name:'海边来的水獭',species:'otter',mood:'从海边回来，带着潮汐和盐风的故事。',accept:'水獭听到邀请，开心地拍了拍随身的小布包，沿着小路来到花园。它想告诉你海边新开了一家玻璃工坊，不过此刻先想歇歇脚。',decline:'水獭约好把捡到的漂木送回海岸边的工坊，怕晚了师傅就收摊。它说等下次回来，一定给你讲讲海潮退去后的沙滩。',line:'它靠近池塘坐下，像是终于听见了熟悉的水声。'},
- {name:'戴围巾的绵羊',species:'sheep',mood:'刚从织布作坊出来，围巾上还缠着一根细线。',accept:'绵羊姑娘把线头藏好，带着一点点羞涩来到花园。她说今天不想赶路，只想看看花、坐坐，再把作坊里的小故事讲给你听。',decline:'绵羊姑娘正在赶一条答应送给朋友的围巾，今天还差最后几针。她舍不得放下手里的活儿，但认真把你的邀请收进了心里。',line:'它把围巾理整齐，安安静静地看着花园。'},
- {name:'带旅行册的浣熊',species:'raccoon',mood:'刚在集市翻到一本旧旅行册，心里装着好多故事。',accept:'浣熊把旅行册夹在胳膊下，立刻答应来看看。它走进花园后，先四处瞧了瞧，似乎已经发现了几个值得讲述的小细节。',decline:'浣熊答应摊主帮忙把最后几只木箱搬回仓房，忙完时集市就要收摊了。它让你替它留一个故事的位置，下次来时慢慢讲。',line:'它坐在石径边翻着旅行册，偶尔抬头看看周围。'},
- {name:'白兔',species:'rabbit',palette:{fur:'#f0e9df',light:'#fffaf2',edge:'#a99b8e'},mood:'清晨从山坡的白花丛经过，耳边还沾着一点露水。',accept:'白兔轻轻抖掉耳尖的露水，听见你的邀请后，便沿着石径小跑过来。它想看看池塘里的睡莲，也想在暖和的石头旁坐一会儿。',decline:'阿霜答应陪年幼的兔子们找到回家的路，今天不能久留。它把一声轻轻的问候托给风，约好改天再来。',line:'它在浅色花丛旁停下，鼻尖轻轻动着。'},
- {name:'旧车站来的浣熊',species:'raccoon',mood:'刚从旧车站附近回来，口袋里装着一枚磨圆的小纽扣。',accept:'旧车站来的浣熊把那枚小纽扣收好，欣然接受了邀请。它说旧车站的钟今天慢了几分钟，不过这正好让它有时间来花园坐坐。',decline:'斑点答应帮旧车站的杂货店整理一箱明信片，眼下还走不开。它记下了花园的位置，等忙完再来听池塘边的风声。',line:'它在小路边坐下，好奇地端详着一片落叶。'},
- {name:'蓝翅小鸟',species:'bird',mood:'刚飞过葡萄园，带回几声远处村庄的钟响。',accept:'蓝翅小鸟落在花园边的矮枝上，抖了抖蓝灰色的翅膀。它愿意留下片刻，把路上听见的钟声和风声讲给你听。',decline:'蓝翅小鸟还要把一小段口信送过河，趁风向合适得赶紧出发。它朝你轻轻鸣叫，答应下次再来。',line:'它停在枝头，时不时朝池塘望去。'},
- {name:'寻找细枝的小刺猬',species:'hedgehog',mood:'正在找一种适合做秋日挂饰的细枝。',accept:'小刺猬把挑来的细枝放在脚边，答应进来歇一歇。它想看看花园里有没有适合做小挂饰的自然材料，但会先问过你。',decline:'小刺猬还差几根细枝就能完成答应朋友的挂饰，只好先把今天的邀请收好。它说等手工做完，会带着新故事来拜访。',line:'它靠着长椅坐好，把细枝整齐地放在一旁。'}
- ]
+function renderAll(){if(data.gardenBuilt){try{renderScene()}catch(err){console.error('My Garden：花园绘制失败',err);const box=document.getElementById('scene');if(box){try{box.innerHTML=sceneSVG();enableRabbitDragging(box.querySelector('svg'))}catch(fallbackErr){console.error('My Garden：备用花园绘制也失败',fallbackErr);}}}}try{renderTasks()}catch(err){console.error('My Garden：任务区加载失败',err)}try{renderCollection()}catch(err){console.error('My Garden：礼物图鉴加载失败',err)}try{renderPocket()}catch(err){console.error('My Garden：收纳柜加载失败',err)}try{renderVisitors()}catch(err){console.error('My Garden：访客区加载失败',err)}try{renderCalendar()}catch(err){console.error('My Garden：日历加载失败',err)}const label=document.getElementById('todayLabel');if(label)label.textContent=new Date().toLocaleDateString('zh-CN',{month:'short',day:'numeric',weekday:'short'})}
+// 建造按钮通过 HTML onclick 直接调用，避免动态重绘后事件监听丢失。
+document.getElementById('gardenTimeSelect').value=data.gardenTimeMode||'auto';document.getElementById('gardenTimeSelect').addEventListener('change',e=>{data.gardenTimeMode=e.target.value;save();if(data.gardenBuilt)renderScene()});
+let observedLocalDate=iso(new Date());setInterval(()=>{const now=new Date(),localDate=iso(now);if(data.gardenBuilt&&(data.gardenTimeMode||'auto')==='auto')renderScene();if(localDate!==observedLocalDate){observedLocalDate=localDate;month=new Date(now.getFullYear(),now.getMonth(),1);selectedDay=localDate;todayDone();renderAll()}},60000);
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.view));if(b.dataset.view==='calendar')renderCalendar()});document.querySelectorAll('#states button').forEach(b=>b.onclick=()=>{data.state=b.dataset.state;save();makeTasks();renderTasks()});document.getElementById('newTasks').onclick=()=>{makeTasks();renderTasks()};document.getElementById('travelBtn').onclick=travelTrip;document.getElementById('prevMonth').onclick=()=>{month.setMonth(month.getMonth()-1);renderCalendar()};document.getElementById('nextMonth').onclick=()=>{month.setMonth(month.getMonth()+1);renderCalendar()};
 
 // 恢复此前旅行解锁、保存在本机的动物朋友，避免刷新后丢失。
 (data.discoveredAnimals||[]).forEach(a=>{if(a&&a.id&&!visitorFriends.some(f=>f.id===a.id))visitorFriends.push(a)});
-function gardenVisitorCapacity(){
- // 不设置固定的访客人数上限；可接待多少朋友，取决于花园里实际剩余的陆地空位。
+// 邀请按钮通过 HTML onclick 直接调用，避免依赖后续事件绑定。
+function gardenFreeVisitorPositions(){
+ // 所有到访动物共用同一套空位判断：礼物、棕色兔子和已在园中的朋友都不能被覆盖。
  const candidates=visitorPositionCandidates();
  const svg=document.querySelector('#scene svg');
- const gifts=svg?[...svg.querySelectorAll('.draggable-gift')].map(node=>{const m=(node.getAttribute('transform')||'').match(/translate\(([-\d.]+)[ ,]([-\d.]+)\)/);return m?{x:Number(m[1])+11,y:Number(m[2])+11}:null}).filter(Boolean):[];
- const rm=(svg?.querySelector('.draggable-rabbit')?.getAttribute('transform')||'').match(/translate\(([-\d.]+)[ ,]([-\d.]+)\)/);
+ if(!svg) return [];
+ const gifts=[...svg.querySelectorAll('.draggable-gift')].map(node=>{const m=(node.getAttribute('transform')||'').match(/translate\(([-\d.]+)[ ,]([-\d.]+)\)/);return m?{x:Number(m[1])+11,y:Number(m[2])+11}:null}).filter(Boolean);
+ const rm=(svg.querySelector('.draggable-rabbit')?.getAttribute('transform')||'').match(/translate\(([-\d.]+)[ ,]([-\d.]+)\)/);
  const rabbit=rm?{x:Number(rm[1]),y:Number(rm[2])}:null;
- const active=activeGardenVisitors();
- const used=active.map(v=>v.scenePosition?{x:v.scenePosition.x+22,y:v.scenePosition.y+22}:null).filter(Boolean);
- const dry=pos=>{const x=pos.x+22,y=pos.y+22,near={x:Math.max(58,Math.min(228,x)),y:Math.max(348,Math.min(465,y))};return Math.hypot(x-near.x,y-near.y)>=45;};
- const free=candidates.filter(([x,y])=>{const pos={x,y},c={x:x+22,y:y+22};return dry(pos)&&!gifts.some(g=>Math.hypot(c.x-g.x,c.y-g.y)<26)&&(!rabbit||Math.hypot(c.x-rabbit.x,c.y-rabbit.y)>=30)&&!used.some(u=>Math.hypot(c.x-u.x,c.y-u.y)<28)});
- return {free:free.length,active:active.length};
+ const used=activeGardenVisitors().map(v=>v.scenePosition?{x:v.scenePosition.x+22,y:v.scenePosition.y+22}:null).filter(Boolean);
+ const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+ const nearPond=pos=>{const c={x:pos[0]+22,y:pos[1]+22},near={x:Math.max(58,Math.min(228,c.x)),y:Math.max(348,Math.min(465,c.y))};return dist(c,near)<45};
+ const inside=pos=>pos[0]+0.68*4>=0&&pos[0]+0.68*60<=480&&pos[1]>=0&&pos[1]+0.68*53<=560;
+ return candidates.filter(([x,y])=>{
+  const pos=[x,y],c={x:x+22,y:y+22};
+  return inside(pos)&&!nearPond(pos)&&!gifts.some(g=>dist(c,g)<26)&&(!rabbit||dist(c,rabbit)>=30)&&!used.some(u=>dist(c,u)<28);
+ }).map(([x,y])=>({x,y}));
 }
-function gardenIsFull(){return gardenVisitorCapacity().free<=0;}
+function gardenVisitorCapacity(){return {free:gardenFreeVisitorPositions().length,active:activeGardenVisitors().length};}
+function gardenIsFull(){const scene=document.getElementById('scene');if(!scene||scene.querySelector('.garden-building'))return false;return gardenFreeVisitorPositions().length===0;}
 function scheduleNextSpontaneousVisit(delay){data.nextVisitorKnockAt=Date.now()+(delay??(90000+Math.floor(Math.random()*120000)));save()}
 function welcomeSpontaneousVisitor(friend){
  const live=activeGardenVisitors();
- if(gardenIsFull()){document.getElementById('visitorText').textContent='花园里的礼物和朋友们已经占满了空地。门外的朋友会先去附近散散步，等有空位了再来拜访。';scheduleNextSpontaneousVisit(180000);closeModal();return;}
- const visitor={...friend,id:'visitor_'+Date.now(),arrivedAt:Date.now(),expiresAt:Date.now()+90000,sceneLine:visitorCopy(friend,'scene')};
+ if(gardenIsFull()){document.getElementById('visitorText').textContent='花园已经满啦，等空出位置后，再邀请其他朋友进来吧。';scheduleNextSpontaneousVisit(180000);closeModal();return;}
+ const position=gardenFreeVisitorPositions()[0];if(!position){document.getElementById('visitorText').textContent='花园已经满啦，等空出位置后，再邀请其他朋友进来吧。';scheduleNextSpontaneousVisit(180000);closeModal();return;}
+ const visitor={...friend,id:'visitor_'+Date.now(),arrivedAt:Date.now(),expiresAt:Date.now()+90000,sceneLine:visitorCopy(friend,'scene'),scenePosition:position};
  data.activeVisitors??=[];data.activeVisitors.push(visitor);
  const line=`${visitorCopy(friend,'accept')} 它会在花园里待一小会儿，再沿着小路回去。`;
  document.getElementById('visitorText').textContent=line;record('visit',line);save();closeModal();renderAll();
@@ -723,15 +764,17 @@ function declineSpontaneousVisitor(friend){
  const line=visitorCopy(friend,'decline');document.getElementById('visitorText').textContent=line;record('visit',line);data.spontaneousVisitorsToday??=[];data.spontaneousVisitorsToday.push(friend.name);save();closeModal();renderAll();scheduleNextSpontaneousVisit();
 }
 function spontaneousVisitCheck(){
+ /* 花园尚未正式建造前，朋友不会直接出现在空地上；建好后再恢复自主来访。 */
+ if(!data.gardenBuilt){scheduleNextSpontaneousVisit(60000);return;}
  const now=Date.now();const today=iso(new Date());
  if(data.spontaneousVisitorDay!==today){data.spontaneousVisitorDay=today;data.spontaneousVisitorsToday=[];}
  if(!data.nextVisitorKnockAt){scheduleNextSpontaneousVisit();return;}
  if(now<data.nextVisitorKnockAt)return;
  if(document.getElementById('modalBack').classList.contains('show')){data.nextVisitorKnockAt=now+30000;save();return;}
- if(gardenIsFull()){document.getElementById('visitorText').textContent='花园里的礼物和朋友们已经占满了空地。门外的朋友会先去附近散散步，等有空位了再来拜访。';scheduleNextSpontaneousVisit(180000);return;}
+ if(gardenIsFull()){document.getElementById('visitorText').textContent='花园已经满啦，等空出位置后，再邀请其他朋友进来吧。';scheduleNextSpontaneousVisit(180000);return;}
  const seen=new Set(data.spontaneousVisitorsToday||[]);const activeNames=new Set(activeGardenVisitors().map(v=>v.name));
- let pool=visitorFriends.filter(f=>!seen.has(f.name)&&!activeNames.has(f.name));
- if(!pool.length){data.spontaneousVisitorsToday=[];pool=visitorFriends.filter(f=>!activeNames.has(f.name));}
+ let pool=visitorFriends.filter(f=>f.name!=='棕色兔子'&&!seen.has(f.name)&&!activeNames.has(f.name)&&!(data.travelingVisitorNames||[]).includes(f.name));
+ if(!pool.length){data.spontaneousVisitorsToday=[];pool=visitorFriends.filter(f=>f.name!=='棕色兔子'&&!activeNames.has(f.name)&&!(data.travelingVisitorNames||[]).includes(f.name));}
  if(!pool.length){scheduleNextSpontaneousVisit(180000);return;}
  const friend=pool[Math.floor(Math.random()*pool.length)];data.spontaneousVisitorsToday.push(friend.name);
  const arrivals=[`${friend.name}站在门口，轻轻敲了敲门，想问问你现在方不方便。`,`小路那头传来熟悉的脚步声，${friend.name}探头看了看花园，等你点头再进来。`,`${friend.name}刚好路过花园，停在门边打了声招呼。你愿意让它进来坐坐吗？`,`门外传来一声问候。${friend.name}没有贸然进来，而是先等着你的回答。`];
@@ -739,16 +782,79 @@ function spontaneousVisitCheck(){
  showModal();document.getElementById('welcomeVisitor').onclick=()=>welcomeSpontaneousVisitor(friend);document.getElementById('declineVisitor').onclick=()=>declineSpontaneousVisitor(friend);data.nextVisitorKnockAt=Date.now()+30000;save();
 }
 
-document.getElementById('inviteBtn').onclick=()=>{
- const friends=visitorFriends;
- const activeNow=activeGardenVisitors();if(gardenIsFull()){document.getElementById('visitorText').textContent='花园里的礼物和朋友们已经把空地占满啦。等有朋友沿着小路回家，或你重新布置出空位，再邀请新的朋友来坐坐吧。';return;}const availableFriends=friends.filter(f=>!activeNow.some(v=>v.name===f.name));if(!availableFriends.length){document.getElementById('visitorText').textContent='今天能来做客的朋友们都已经到过花园了。等下一次相遇吧。';return;}const friend=availableFriends[Math.floor(Math.random()*availableFriends.length)];const accepts=Math.random()<.72;const r=visitorCopy(friend,accepts?'accept':'decline');
- if(accepts){data.activeVisitors??=[];const visitor={...friend,id:'visitor_'+Date.now(),arrivedAt:Date.now(),expiresAt:Date.now()+90000,sceneLine:visitorCopy(friend,'scene')};data.activeVisitors.push(visitor);setTimeout(()=>{const before=(data.activeVisitors||[]).length;data.activeVisitors=(data.activeVisitors||[]).filter(v=>v.id!==visitor.id);if(before!==(data.activeVisitors||[]).length){document.getElementById('visitorText').textContent=visitorFarewellLine(visitor,'natural');renderAll();save();}},90000);document.getElementById('visitorText').textContent=r+' 它会在花园里待一小会儿，再沿着小路回去。';}
- else document.getElementById('visitorText').textContent=r;
- record('visit',r);save();document.getElementById('modal').innerHTML=`<div class="muted">花园来信</div><h2>${friend.name}</h2><div class="big-art">${visitorArt(friend,0)}</div><p class="letter">${r}</p>${accepts?'<p class="note">它已经来到花园了。让它自在地逛一会儿，过些时候就会自己回去。</p>':'<p class="note">每位朋友都有自己的日程。今天没有碰上也没关系，邀请仍然被好好收到了。</p>'}<div class="modal-actions"><button class="action" id="visitOk">好呀</button></div>`;showModal();document.getElementById('visitOk').onclick=()=>{closeModal();renderScene();renderVisitors()};renderAll();
-};document.getElementById('decorateBtn').onclick=()=>{document.querySelector('[data-view="collection"]').click()};document.getElementById('modalBack').onclick=e=>{if(e.target.id==='modalBack')closeModal()};todayDone();if(data.spontaneousVisitorDay!==iso(new Date())){data.spontaneousVisitorDay=iso(new Date());data.spontaneousVisitorsToday=[];}if(!data.nextVisitorKnockAt||data.nextVisitorKnockAt>Date.now()+600000)scheduleNextSpontaneousVisit();setInterval(spontaneousVisitCheck,15000);if(data.state)makeTasks();
+function inviteGardenFriend(){
+ const sceneBox=document.getElementById('scene');
+ const modal=document.getElementById('modal');
+ const tell=(title,message,buttons='<button class="action" id="visitOk">知道啦</button>')=>{modal.innerHTML=`<div class="muted">花园小提醒</div><h2>${title}</h2><p class="letter">${message}</p><div class="modal-actions">${buttons}</div>`;showModal();const ok=document.getElementById('visitOk');if(ok)ok.onclick=closeModal;};
+ if(!sceneBox||sceneBox.querySelector('.garden-building')||!sceneBox.querySelector('svg')){
+  tell('等花园准备好再见朋友','花园还在慢慢建造中，等花园准备好了，再邀请朋友们进来吧。','<button class="action" id="buildFirst">去建造花园</button><button id="inviteLater">稍后再说</button>');
+  const build=document.getElementById('buildFirst');if(build)build.onclick=()=>{closeModal();const home=document.querySelector('[data-view="garden"]');if(home)home.click();const scene=document.getElementById('scene');if(scene){scene.scrollIntoView({behavior:'smooth',block:'center'});const actualButton=scene.querySelector('[data-build-garden]');if(actualButton){actualButton.focus({preventScroll:true});}}};
+  document.getElementById('inviteLater').onclick=closeModal;return;
+ }
+ const freePositions=gardenFreeVisitorPositions();
+ if(!freePositions.length){tell('花园已经满啦','花园已经满啦，等空出位置后，再邀请其他朋友进来吧。');return;}
+ const activeNow=activeGardenVisitors();
+ const traveling=new Set(data.travelingVisitorNames||[]);
+ // 棕色兔子是花园固定居民，占据自己的位置，不作为可邀请访客。
+ const availableFriends=visitorFriends.filter(f=>f.name!=='棕色兔子'&&!activeNow.some(v=>v.name===f.name)&&!traveling.has(f.name));
+ if(!availableFriends.length){
+  const message=visitorFriends.some(f=>f.name!=='棕色兔子'&&!activeNow.some(v=>v.name===f.name))?'能邀请的朋友暂时都在旅行途中啦。等它们回来，再邀请新的朋友吧。':'朋友们暂时都在花园做客。等空出位置、也有朋友空闲时，再邀请它们吧。';
+  tell('朋友们各有安排',message);return;
+ }
+ const friend=availableFriends[Math.floor(Math.random()*availableFriends.length)];
+ const accepts=Math.random()<.82;
+ const story=visitorCopy(friend,accepts?'accept':'decline');
+ if(accepts){
+  // 先预留一个真实空位，再把访客加入状态，避免重叠或超员。
+  const position=gardenFreeVisitorPositions()[0];
+  if(!position){tell('花园已经满啦','花园已经满啦，等空出位置后，再邀请其他朋友进来吧。');return;}
+  const visitor={...friend,id:'visitor_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),arrivedAt:Date.now(),expiresAt:Date.now()+90000,sceneLine:visitorCopy(friend,'scene'),scenePosition:position};
+  data.activeVisitors??=[];data.activeVisitors.push(visitor);
+  document.getElementById('visitorText').textContent=story+' 它会在花园里待一小会儿，再沿着小路回去。';
+  setTimeout(()=>{const before=(data.activeVisitors||[]).length;data.activeVisitors=(data.activeVisitors||[]).filter(v=>v.id!==visitor.id);if(before!==(data.activeVisitors||[]).length){document.getElementById('visitorText').textContent=visitorFarewellLine(visitor,'natural');save();renderAll();}},90000);
+ }else document.getElementById('visitorText').textContent=story;
+ record('visit',story);save();
+ modal.innerHTML=`<div class="muted">${accepts?'朋友来啦':'花园来信'}</div><h2>${accepts?friend.name+'已经来到花园':friend.name}</h2><div class="big-art">${visitorArt(friend,0)}</div><p class="letter">${story}</p>${accepts?'<p class="note">它已经来到花园了，会在这里自在地待一会儿，过些时候就会自己回去。</p>':'<p class="note">每位朋友都有自己的日程。今天没有碰上也没关系，改天还可以再邀请。</p>'}<div class="modal-actions"><button class="action" id="visitOk">好呀</button></div>`;
+ showModal();document.getElementById('visitOk').onclick=()=>{closeModal();renderAll();};renderAll();
+}
+// 使用全局点击入口，避免页面其他初始化代码异常时邀请按钮没有绑定事件。
+window.myGardenInviteClick=function(){
+ try{
+  // The button must go through this guarded entry point, so errors in travel/visitor state
+  // cannot silently prevent the invitation modal from opening.
+  inviteGardenFriend();
+ }catch(err){
+  console.error('My Garden：邀请朋友失败',err);
+  const modal=document.getElementById('modal');
+  if(!modal)return;
+  modal.innerHTML='<div class="muted">花园小提醒</div><h2>邀请暂时遇到一点问题</h2><p class="letter">邀请过程遇到一点问题，其他花园功能不受影响。请关闭这条提示后再试。</p><div class="modal-actions"><button class="action" id="inviteErrorOk">知道啦</button></div>';
+  showModal();const ok=document.getElementById('inviteErrorOk');if(ok)ok.onclick=closeModal;
+ }
+};
+// 邀请按钮通过 HTML 内联入口直接调用全局函数，避免后续初始化中断导致绑定缺失。
+document.getElementById('decorateBtn').onclick=()=>{document.querySelector('[data-view="collection"]').click()};document.getElementById('modalBack').onclick=e=>{if(e.target.id==='modalBack')closeModal()};todayDone();if(data.spontaneousVisitorDay!==iso(new Date())){data.spontaneousVisitorDay=iso(new Date());data.spontaneousVisitorsToday=[];}if(!data.nextVisitorKnockAt||data.nextVisitorKnockAt>Date.now()+600000)scheduleNextSpontaneousVisit();setInterval(spontaneousVisitCheck,15000);if(data.state)makeTasks();
 // 首屏与内置浏览器兼容：页面加载、恢复前台时主动确保花园 SVG 已挂载。
-function ensureGardenScene(){const box=document.getElementById('scene');if(!box)return;const building=box.querySelector('.garden-building');const svg=box.querySelector('svg');if(building||!svg||!svg.isConnected||svg.dataset.staticFallback==='true'){try{renderScene();const ready=box.querySelector('svg');if(ready)ready.dataset.gardenReady='true';}catch(err){console.error('My Garden：首屏花园绘制失败',err);try{box.innerHTML=sceneSVG();enableRabbitDragging(box.querySelector('svg'));}catch(fallbackErr){console.error('My Garden：花园绘制重试失败',fallbackErr);}}}}
-function buildGardenNow(button){if(button){button.disabled=true;button.textContent='正在为你铺开花园…';}const box=document.getElementById('scene');try{renderScene();const svg=box&&box.querySelector('svg');if(svg){svg.dataset.gardenReady='true';return true;}throw new Error('绘制后没有找到花园 SVG');}catch(err){console.error('My Garden：手动建造失败',err);try{if(box){box.innerHTML=sceneSVG();const svg=box.querySelector('svg');enableRabbitDragging(svg);if(svg){svg.dataset.gardenReady='true';return true;}}}catch(retryErr){console.error('My Garden：备用绘制失败',retryErr);}if(button){button.disabled=false;button.textContent='再试一次';}return false;}}
+function ensureGardenScene(){const box=document.getElementById('scene');if(!box||!data.gardenBuilt)return;const svg=box.querySelector('svg');if(!svg||!svg.isConnected||svg.dataset.staticFallback==='true'){try{renderScene();const ready=box.querySelector('svg');if(ready)ready.dataset.gardenReady='true';}catch(err){console.error('My Garden：首屏花园绘制失败',err);}}}
+function buildGardenNow(button){
+ const currentBox=document.getElementById('scene');
+ if(data.gardenBuilt&&currentBox&&currentBox.querySelector('svg'))return true;
+ // If saved state says the garden is built but the scene still shows the placeholder, repair the scene instead of silently doing nothing.
+ if(data.gardenBuilt&&currentBox&&!currentBox.querySelector('svg'))data.gardenBuilt=false;
+ if(button){button.disabled=true;button.textContent='正在为你铺开花园…';}
+ const box=document.getElementById('scene');
+ try{
+  data.gardenBuilt=true;save();
+  try{renderScene()}catch(renderErr){console.error('My Garden：常规绘制失败，尝试备用绘制',renderErr);}
+  let svg=box&&box.querySelector('svg');
+  if(!svg&&box){box.innerHTML=sceneSVG();svg=box.querySelector('svg');if(svg)enableRabbitDragging(svg);}
+  if(svg){svg.dataset.gardenReady='true';save();return true;}
+  throw new Error('常规绘制和备用绘制均未生成花园 SVG');
+ }catch(err){
+  console.error('My Garden：手动建造失败',err);data.gardenBuilt=false;save();
+  if(box)box.innerHTML='<div class="garden-building" role="status" aria-live="polite"><span class="building-flower" aria-hidden="true">✿</span><strong>花园暂时没有铺开</strong><span>刚才绘制时遇到一点问题。请再试一次；如果仍然失败，页面会保留这条提示，不会假装已经建好。</span><button class="action" type="button" data-build-garden onclick="buildGardenNow(this)">再试一次</button></div>';
+  if(button){button.disabled=false;button.textContent='再试一次';}return false;
+ }
+}
 
 function initializeGardenPage(){try{renderAll();}catch(err){console.error('My Garden：页面初始化失败',err);}ensureGardenScene();}
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initializeGardenPage,{once:true});}else{initializeGardenPage();}
@@ -757,4 +863,11 @@ window.addEventListener('load',initializeGardenPage,{once:true});
 window.addEventListener('pageshow',()=>{ensureGardenScene();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)ensureGardenScene();});
 setTimeout(ensureGardenScene,250);setTimeout(ensureGardenScene,1000);
-</script></body></html>
+// Robust button routing for local-file and mobile browser contexts: handle clicks at document level,
+// including the build button recreated after an unsuccessful render.
+document.addEventListener('click',function(event){
+ const buildButton=event.target&&event.target.closest?event.target.closest('[data-build-garden]'):null;
+ if(buildButton){event.preventDefault();event.stopPropagation();try{buildGardenNow(buildButton)}catch(err){console.error('My Garden：建造按钮触发失败',err);alert('花园暂时没有铺开，请刷新页面后再试。')}return;}
+},true);
+</script>
+</body></html>
