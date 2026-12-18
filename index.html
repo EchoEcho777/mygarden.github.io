@@ -730,3 +730,6 @@ document.getElementById('inviteBtn').onclick=()=>{
  record('visit',r);save();document.getElementById('modal').innerHTML=`<div class="muted">花园来信</div><h2>${friend.name}</h2><div class="big-art">${visitorArt(friend,0)}</div><p class="letter">${r}</p>${accepts?'<p class="note">它已经来到花园了。让它自在地逛一会儿，过些时候就会自己回去。</p>':'<p class="note">每位朋友都有自己的日程。今天没有碰上也没关系，邀请仍然被好好收到了。</p>'}<div class="modal-actions"><button class="action" id="visitOk">好呀</button></div>`;showModal();document.getElementById('visitOk').onclick=()=>{closeModal();renderScene();renderVisitors()};renderAll();
 };document.getElementById('decorateBtn').onclick=()=>{document.querySelector('[data-view="collection"]').click()};document.getElementById('modalBack').onclick=e=>{if(e.target.id==='modalBack')closeModal()};todayDone();if(data.spontaneousVisitorDay!==iso(new Date())){data.spontaneousVisitorDay=iso(new Date());data.spontaneousVisitorsToday=[];}if(!data.nextVisitorKnockAt||data.nextVisitorKnockAt>Date.now()+600000)scheduleNextSpontaneousVisit();setInterval(spontaneousVisitCheck,15000);if(data.state)makeTasks();renderAll();
 </script></body></html>
+
+
+
