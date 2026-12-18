@@ -341,18 +341,27 @@ Object.keys(extraTaskBank).forEach(k=>taskBank[k].push(...extraTaskBank[k]));
 // 第三个字段 repeatable=true 表示完成后不加入每日去重名单，方便换组或做完很多任务后继续启动。
 const activationTaskBank={
  bed:[
+  ['把上半身稍微撑起来','不用立刻下床；先从躺着变成半坐着，停在舒服的位置就算完成。',true],
   ['坐到床沿，把双脚放到地上','如果身体允许，先坐起来、让双脚落地；做到这里就算完成。',true],
+  ['让双脚踩一踩地面','如果已经坐到床沿，把脚放在地上感受一下支撑；还没坐起来也可以先跳过。',true],
+  ['扶着稳固的地方站起来几秒','只有在身体感觉稳当时再做；站起来就算完成，不必继续走。',true],
+  ['起身走到房间里一个顺手的位置','可以只是走到门边或桌旁，到了就能停下。',true],
   ['起身去喝几口水','如果水不在手边，可以起身去倒一杯；如果水就在手边，喝几口就好。',true]
  ],
  sit:[
-  ['站起来，再慢慢坐下','如果站起来没问题，站一下再坐回去；不舒服就只把身体站直一点。',true],
+  ['把双脚放稳在地面上','先感受脚底的支撑，不需要马上站起来。',true],
+  ['站起来停留几秒','如果身体感觉稳当，站一下就可以坐回去；不舒服就跳过。',true],
+  ['站起来走到附近再停下','只走几步，到一个顺手的位置就算完成。',true],
   ['走到门口再回来','按舒服的速度走一小段即可，不需要继续做别的事。',true],
   ['起身去接一杯水','如果手边已经有水，直接喝几口也算完成。',true]
  ],
  room:[
   ['走到洗手池洗洗手','只做洗手这一步，不需要顺便打扫。',true],
   ['把水杯拿去厨房或水槽','放好就可以回来休息，不用接着收拾。',true],
-  ['站起来走到另一个房间，再回来','只走这一小段，按身体舒服的程度来。',true]
+  ['慢慢走到另一个房间','到门口或房间边缘就可以停，不要求接着做事。',true],
+  ['给自己准备一小块水果','拿出来或洗好就算完成，想不想吃由你决定。',true],
+  ['走到浴室，把毛巾拿出来','只是为洗澡做一点准备，不要求现在洗完澡。',true],
+  ['站起来活动一下身体','伸个懒腰或轻轻转转肩膀，舒服就好。',true]
  ],
  out:[
   ['朝安全、方便的方向多走两分钟','不赶路，周围环境不合适就跳过。',true],
@@ -561,11 +570,37 @@ const visitorFriends=[
  {name:'寻找细枝的小刺猬',species:'hedgehog',mood:'正在找一种适合做秋日挂饰的细枝。',accept:'小刺猬把挑来的细枝放在脚边，答应进来歇一歇。它想看看花园里有没有适合做小挂饰的自然材料，但会先问过你。',decline:'小刺猬还差几根细枝就能完成答应朋友的挂饰，只好先把今天的邀请收好。它说等手工做完，会带着新故事来拜访。',line:'它靠着长椅坐好，把细枝整齐地放在一旁。'}
  ]
 
+// 旅行见闻沉淀成滋养型微任务：只需启动一下，不要求做完整件事。
+const TRAVEL_MICROTASKS={
+ bed:[['把被角理顺一点','只整理手边的一小块，不必起身。'],['轻轻活动一下手指','张开再放松一次就好。'],['闭眼歇几秒','不要求睡着，只让眼睛休息一下。'],['听一小段喜欢的声音','听几秒就算，不必听完整首。'],['看一眼房间里的光','留意一下光线就好。'],['想起一样喜欢的小东西','在心里想到它就完成了。'],['轻轻伸一下脚背','幅度很小也可以，不舒服就跳过。'],['让肩膀靠稳一点','调整到舒服的位置即可。']],
+ sleep:[['把手机亮度调舒服一点','只调整一下亮度即可。'],['让下巴松开一点','不再用力咬紧就好。'],['把枕头挪到舒服的位置','稍微调整一下即可。'],['让眼睛离开屏幕几秒','看向远处或闭眼都可以。'],['把手边的被子拉好一点','只照顾好身边这一小处。'],['慢慢吐出一口气','保持自然，不必刻意深呼吸。'],['把今晚的一件小事暂时放下','告诉自己现在不用处理它。'],['松开握着手机的手','让手指歇一下就好。']],
+ sit:[['给手背涂一点护手霜','如果手边有就涂一下，没有也没关系。'],['收藏一张喜欢的图片','只选一张，不用整理整个相册。'],['拿起一支笔画一条线','画一下就好，不需要成为作品。'],['给一小块图案涂一种颜色','只涂一点点，不必完成整幅画。'],['读一小段喜欢的文字','一句话也算，不要求读完一页。'],['吃一小块水果','手边有水果且方便时再做；没有就跳过。'],['给自己倒一杯喜欢的饮品','只倒出来或喝一口都算。'],['挑一件手边的小物看一看','留意它的颜色或纹理就好。']],
+ room:[['把洗澡需要的一样东西拿出来','只拿毛巾或干净衣物，不要求马上洗澡。'],['打开护肤品的盖子准备一下','只做准备动作，不必完成整套护肤。'],['把一支笔和一张纸放到手边','为随手画两笔做个小准备。'],['给一小块图案涂上第一笔','只涂一小处，不要求完成整张填色。'],['把一件柔软衣物叠一下','只处理一件，不必整理衣柜。'],['把水果拿到容易看见的位置','只移动一份，吃不吃由你决定。'],['把水杯添到半杯','做到这里就可以停下。'],['为一个小手工找出一样材料','只找一样，不要求做完作品。']],
+ out:[['留意一处让你舒服的颜色','看一眼就好，不必拍照。'],['喝一口随身带的水','手边有水且方便时再做。'],['看看附近一株植物的叶形','只观察，不需要触碰。'],['把衣领或包带调整舒服一点','只做一个小调整。'],['在心里记住一处好看的细节','颜色、光线或纹理都可以。'],['找个舒服的位置停一停','停几秒就好，不需要继续走。'],['看看天空的一小块','不用寻找特别的景色。'],['确认自己是否需要喝水或休息','按真实需要决定，不必强迫自己。']]
+};
+function addTravelMicrotasks(){
+ const cursor=Number(data.travelTaskCursor||0);let added=0;data.travelTasks??={};
+ const prefixes=['换个轻松的方式','给自己一点小照顾','今天也可以'];
+ for(const k of ['bed','sleep','sit','room','out']){
+  const pool=TRAVEL_MICROTASKS[k],base=pool[cursor%pool.length];
+  const cycle=Math.floor(cursor/pool.length);
+  const task=cycle===0?[base[0],base[1]]:[`${prefixes[(cycle-1)%prefixes.length]}：${base[0]}`,base[1]];
+  if(!taskBank[k].some(x=>x[0]===task[0])){taskBank[k].push(task);added++;}
+  data.travelTasks[k]??=[];
+  if(!data.travelTasks[k].some(x=>x[0]===task[0]))data.travelTasks[k].push(task);
+ }
+ data.travelTaskCursor=cursor+1;save();return added;
+}
+// 把以往旅行带回的微任务恢复到当前文本库，刷新页面也会保留。
+if(data.travelTasks){for(const k of ['bed','sleep','sit','room','out']){for(const t of (data.travelTasks[k]||[])){if(Array.isArray(t)&&t.length>=2&&!taskBank[k].some(x=>x[0]===t[0]))taskBank[k].push([String(t[0]),String(t[1])]);}}}
+
 function mergeTravelPack(pack){
  let addedG=0,addedT=0,addedA=0;
  if(pack&&Array.isArray(pack.animals)){data.discoveredAnimals??=[];for(const a of pack.animals){if(a&&a.id&&a.name&&a.species&&!data.discoveredAnimals.some(x=>x.id===a.id)&&!visitorFriends.some(x=>x.id===a.id)){const friend={...a};visitorFriends.push(friend);data.discoveredAnimals.push(friend);addedA++;}}}
  if(pack&&Array.isArray(pack.gifts)){for(const g of pack.gifts){if(g&&g.id&&g.name&&!gifts.some(x=>x.id===g.id)){const item={...g,source:g.source||'一只不愿透露姓名、但有明确来历的小动物朋友',story:g.story||`“这份礼物来自${g.source||'一位不愿透露姓名的小动物朋友'}。它在旅途中认真挑选了这件小物，想把遇见的美好分享给你。”`,kind:g.kind||'旅行纪念',artType:g.artType||'keepsake'};gifts.push(item);addedG++;}}}
  if(pack&&pack.tasks){for(const k of ['bed','sleep','sit','room','out']){const incoming=pack.tasks[k]||[];for(const t of incoming){if(Array.isArray(t)&&t.length>=2&&!taskBank[k].some(x=>x[0]===t[0])){taskBank[k].push([String(t[0]),String(t[1])]);addedT++;}}}}
+ // 每趟旅行都会把见闻化成滋养型微任务，不以是否带回礼物为前提。
+ addedT+=addTravelMicrotasks();
  return {addedG,addedT,addedA};
 }
 function composeTravelLetter(returned){
@@ -709,22 +744,15 @@ async function travelTrip(){
  let result=null,online=false;
  try{const url=new URL('travel-updates.json',location.href);url.searchParams.set('v',Date.now());const res=await fetch(url,{cache:'no-store'});if(!res.ok)throw new Error('feed unavailable');result=await res.json();online=true;}catch(e){result=null;}
  const merged=mergeTravelPack(result||TRAVEL_PACK);
- if(merged.addedG||merged.addedT||merged.addedA){record('travel',`小动物们旅行归来：认识 ${merged.addedA} 位新朋友，新增 ${merged.addedG} 件礼物、${merged.addedT} 个任务。`);save();if(data.state)makeTasks();try{renderAll()}catch(e){console.error('My Garden 初始化失败：',e);const scene=document.getElementById('scene');if(scene&&!scene.innerHTML){try{scene.innerHTML=sceneSVG()}catch(sceneError){console.error('花园绘制失败：',sceneError);scene.innerHTML='<div class="empty">花园暂时没有加载出来。请刷新页面重试；如果仍然空白，请把浏览器控制台中的错误发给我。</div>'}}}}
- status.textContent=chooseFreshReply(merged.addedG||merged.addedT?'travel_return_status_new':'travel_return_status_quiet',merged.addedG||merged.addedT?[
+ if(merged.addedG||merged.addedT||merged.addedA){record('travel','小动物们带着旅途中的新发现回来了，也把沿途遇见的细小美好留在了花园里。');save();if(data.state)makeTasks();try{renderAll()}catch(e){console.error('My Garden 初始化失败：',e);const scene=document.getElementById('scene');if(scene&&!scene.innerHTML){try{scene.innerHTML=sceneSVG()}catch(sceneError){console.error('花园绘制失败：',sceneError);scene.innerHTML='<div class="empty">花园暂时没有加载出来。请刷新页面重试；如果仍然空白，请把浏览器控制台中的错误发给我。</div>'}}}}
+ status.textContent=chooseFreshReply('travel_return_status_new',[
   '朋友们带着新的见闻回来了，花园里也多了些值得期待的小惊喜。',
   '旅行团回到熟悉的小路上，背包里装着新发现，大家也想慢慢把故事讲出来。',
   '远方的风暂时停在花园门口。朋友们已经回来，一些旅途中的细节还在旅行册里等着被翻开。',
   '熟悉的花草映入眼帘，朋友们终于回家了。这趟旅程留下了几件新东西，也留下不少故事。',
   '旅行团回来了！有人惦记着沿途的风景，有人记得一间小店，大家都带回了自己的小小收获。',
   '朋友们把行囊放在门边，准备把这次路上遇见的惊喜慢慢整理出来。'
- ]:[
-  '朋友们还在路上搜寻新奇的故事与珍贵小物，等下一阵风带来消息吧。',
-  '这趟旅程还没有找到合适的新礼物，朋友们决定再多走一段，看看远处有没有新发现。',
-  '旅行团暂时还没带回新的收藏，不过路上的风景和遇见的人，已经被认真记在册子里。',
-  '朋友们还在远方慢慢走着，行囊没有装满也没关系，他们想再看看别处的风景。',
-  '这次暂时没有新增礼物或任务。旅行还在继续，新的发现不一定会在每一趟旅程里出现。',
-  '远方的消息还没抵达，朋友们继续沿着小路探索，等有值得分享的东西再回来。'
- ],6);
+],6);
  data.travelingVisitorNames=[];save();btn.textContent='小动物旅行团出发';btn.disabled=false;
  const returned=!!(merged.addedG||merged.addedT||merged.addedA);
  const returnLetters=returned?[
@@ -755,7 +783,33 @@ async function travelTrip(){
  document.getElementById('modal').innerHTML=`<div class="muted">旅行团来信</div><h2>${returned?'朋友们带着见闻回来了':'朋友们还在路上'}</h2><p class="letter">${letter}</p><div class="modal-actions"><button class="action" id="tripOk">好呀</button></div>`;showModal();document.getElementById('tripOk').onclick=closeModal;
 }
 function renderTasks(){document.querySelectorAll('#states button').forEach(b=>b.classList.toggle('selected',b.dataset.state===data.state));let intro=data.state==='sleep'?'这里是睡前的小步骤：先安顿好手机，再让身体松下来，最后就可以关灯休息。无需全做，也不用为了打卡耽误睡觉。':data.state?'给你准备了几件轻轻的小事。做不了的话，换一个就好。':'先选一个状态，我再给你准备小任务。';document.getElementById('taskIntro').textContent=intro;document.getElementById('progressBar').style.width=(data.completed%3)/3*100+'%';document.getElementById('progressText').textContent=`本轮已完成 ${data.completed%3} / 3 件小事。完成三件，就会收到一份礼物。`;let list=document.getElementById('taskList');if(!data.state){list.innerHTML='<div class="empty">没有需要完成的事。<br>先选上面最接近你现在状态的一项吧。</div>';return}list.innerHTML=tasks.length?tasks.map((t,i)=>`<div class="task-row"><div class="task-copy"><strong>${t[0]}</strong><small>${t[1]}${data.state==='sleep'&&i===tasks.length-1?' 点下后就可以直接去做，不必回来打卡。':''}</small></div><button data-done="${i}">${data.state==='sleep'&&i===tasks.length-1?'晚安，去做吧':'我做到了'}</button></div>`).join(''):'<div class="empty">今天这些小任务已经完成啦。<br>可以休息一下，明天会有新的任务。</div>';list.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>completeTask(Number(b.dataset.done)))}
-function makeTasks(){if(!data.state)return;const done=todayDone();let a=[...taskBank[data.state]].filter(t=>t[2]===true||!done.includes(t[0]));const repeatableAlternatives=a.filter(t=>t[2]===true&&t[0]!==data.lastRepeatableTask);if(repeatableAlternatives.length)a=a.filter(t=>t[2]!==true||t[0]!==data.lastRepeatableTask);tasks=[];if(data.state==='sleep'){const take=(pool)=>{const choices=pool.filter(t=>a.includes(t));if(!choices.length)return null;const picked=choices[Math.floor(Math.random()*choices.length)];a=a.filter(t=>t!==picked);return picked};const phone=take(a.filter(t=>/手机|屏幕|通知|今晚要看的内容/.test(t[0])));const light=take(a.filter(t=>/灯|关屏|关掉屏幕|闭上眼睛/.test(t[0])));const rest=take(a.filter(t=>!(/手机|屏幕|通知|今晚要看的内容|灯|关屏|关掉屏幕|闭上眼睛/.test(t[0]))));[phone,rest,light].forEach(t=>{if(t)tasks.push(t)});while(tasks.length<3&&a.length){const x=a.splice(Math.floor(Math.random()*a.length),1)[0];tasks.splice(Math.max(0,tasks.length-1),0,x)}}else{while(tasks.length<3&&a.length){let x=a.splice(Math.floor(Math.random()*a.length),1)[0];tasks.push(x)}}renderTasks()}
+function makeTasks(){
+ if(!data.state)return;
+ const done=todayDone();
+ let a=[...taskBank[data.state]].filter(t=>t[2]===true||!done.includes(t[0]));
+ const repeatableAlternatives=a.filter(t=>t[2]===true&&t[0]!==data.lastRepeatableTask);
+ if(repeatableAlternatives.length)a=a.filter(t=>t[2]!==true||t[0]!==data.lastRepeatableTask);
+ tasks=[];
+ const take=(pool)=>{const choices=pool.filter(t=>a.includes(t));if(!choices.length)return null;const picked=choices[Math.floor(Math.random()*choices.length)];a=a.filter(t=>t!==picked);return picked};
+ if(data.state==='sleep'){
+  const phone=take(a.filter(t=>/手机|屏幕|通知|今晚要看的内容/.test(t[0])));
+  const light=take(a.filter(t=>/灯|关屏|关掉屏幕|闭上眼睛/.test(t[0])));
+  const rest=take(a.filter(t=>!(/手机|屏幕|通知|今晚要看的内容|灯|关屏|关掉屏幕|闭上眼睛/.test(t[0]))));
+  [phone,rest,light].forEach(t=>{if(t)tasks.push(t)});
+  while(tasks.length<3&&a.length){const x=a.splice(Math.floor(Math.random()*a.length),1)[0];tasks.splice(Math.max(0,tasks.length-1),0,x)}
+ }else{
+  // 床上、坐着、房间活动状态下，每组三项里混入一个启动型微任务。
+  // 它只负责把人轻轻带到下一阶段，不要求继续完成后续整件事。
+  const activationStates=['bed','sit','room'];
+  if(activationStates.includes(data.state)){
+   const activationPool=data.state==='bed'?a.filter(t=>t[2]===true&&/上半身|床沿|双脚踩/.test(t[0])):data.state==='sit'?a.filter(t=>t[2]===true&&/双脚放稳|站起来停留|站起来走|走到门口|起身去接/.test(t[0])):a.filter(t=>t[2]===true);
+   const activation=take(activationPool);
+   if(activation)tasks.push(activation);
+  }
+  while(tasks.length<3&&a.length){tasks.push(a.splice(Math.floor(Math.random()*a.length),1)[0])}
+ }
+ renderTasks()
+}
 function completeTask(i){let t=tasks[i];if(!t||(!t[2]&&todayDone().includes(t[0])))return;if(t[2]===true)data.lastRepeatableTask=t[0];else todayDone().push(t[0]);data.completed++;record('task',`完成小事：${t[0]}`);save();tasks=tasks.filter((x,j)=>j!==i);if(data.completed%3===0){const nextGift=uniqueGift();if(nextGift&&data.state==='sleep'){if(!data.owned.some(o=>o.id===nextGift.id))data.owned.push({...nextGift,received:iso(new Date())});record('gift',`收到礼物：${nextGift.name}`);save();showToast('朋友悄悄为你留好了一份礼物，已经收进收纳柜。今晚就不打扰你了，晚安。');tasks=[]}else if(nextGift){giftUnlocked=true;openGift(nextGift)}else{showToast('朋友们正在为你寻找合适的新礼物。今天先把这份小小的成就收好，新的惊喜会在合适的时候到来。');makeTasks()}}else if(data.state==='sleep'&&/关灯|关掉屏幕|关屏|闭上眼睛/.test(t[0])){showToast('好啦，接下来可以放下手机、关灯休息了。不必回来打卡，晚安。');tasks=[]}else{showToast(data.state==='sleep'?`这一步已经记下了：${t[0]}。慢慢来，准备好就去休息。`:`这件小事完成了：${t[0]}。谢谢你照顾自己。`);makeTasks()}renderTasks();renderCalendar()}
 function openGift(g){if(!giftUnlocked||!g)return;giftUnlocked=false;if(!data.owned.some(o=>o.id===g.id)){data.owned.push({...g,received:iso(new Date())})}record('gift',`收到礼物：${g.name}`);save();document.getElementById('modal').innerHTML=`<div class="muted">一份来自花园的小礼物</div><h2>朋友为你带回了礼物</h2><div class="big-art">${giftIllustration(g,true)}</div><h2>${g.name}</h2><p class="muted">${g.desc}</p><p class="muted"><strong>礼物来源：</strong>${g.source}</p><div class="paper-card letter">${g.story}</div><p class="note">喜欢就留下，不合心意也没关系。你可以自由决定这份礼物的去留。</p><div class="modal-actions">${data.gardenBuilt?'<button class="action" id="placeGift">放进花园</button>':''}<button id="keepGift">收好礼物</button><button data-disposition="return">退还给朋友</button><button data-disposition="discard">丢弃这份礼物</button></div>`;showModal();const placeGiftButton=document.getElementById('placeGift');if(placeGiftButton)placeGiftButton.onclick=()=>{if(!data.placed.includes(g.id))data.placed.push(g.id);record('garden',`将${g.name}放进花园`);save();closeModal();renderAll()};document.getElementById('keepGift').onclick=()=>{closeModal();renderAll()};document.querySelectorAll('[data-disposition]').forEach(b=>b.onclick=()=>confirmDisposition(g,b.dataset.disposition));renderAll()}
 function confirmDisposition(g,how){const isReturn=how==='return';document.getElementById('modal').innerHTML=`<div class="muted">由你来决定</div><h2>${isReturn?'把礼物还给朋友？':'丢弃这份礼物？'}</h2><div class="big-art">${giftIllustration(g,true)}</div><p class="letter">${isReturn?'你可以把它好好交还给送礼的朋友。朋友会尊重你的选择，不会责怪你。':'这份礼物会从你的口袋和花园里移走。你不需要因为不喜欢一件东西而感到内疚。'}</p><div class="modal-actions"><button class="action" id="confirmDisposition">${isReturn?'确认退还':'确认丢弃'}</button><button id="cancelDisposition">再想想</button></div>`;showModal();document.getElementById('confirmDisposition').onclick=()=>{data.owned=data.owned.filter(x=>x.id!==g.id);data.placed=data.placed.filter(id=>id!==g.id);data.giftDisposition??={};const history=data.giftDisposition[g.id]||(data.giftDisposition[g.id]={count:0,lastDate:null});history.count++;history.lastDate=iso(new Date());record(isReturn?'gift_return':'gift_discard',`${isReturn?'退还给朋友':'丢弃礼物'}：${g.name}（第 ${history.count} 次）`);save();const dispositionReply=friendReturnReply(g,how);data.lastDispositionReply=dispositionReply;save();document.getElementById('modal').innerHTML=`<h2>${isReturn?'朋友把礼物接了回去':'给这份礼物一个句点'}</h2><p class="letter">${dispositionReply}</p><div class="modal-actions"><button class="action" id="finishDisposition">好的</button></div>`;document.getElementById('finishDisposition').onclick=()=>{closeModal();renderAll()};renderAll()};document.getElementById('cancelDisposition').onclick=()=>{closeModal();renderAll()}}
@@ -947,7 +1001,7 @@ function spontaneousVisitCheck(){
  if(!pool.length){scheduleNextSpontaneousVisit(180000);return;}
  const friend=pool[Math.floor(Math.random()*pool.length)];
  const arrivals=[`${friend.name}站在门口，轻轻敲了敲门，想问问你现在方不方便。`,`小路那头传来熟悉的脚步声，${friend.name}探头看了看花园，等你点头再进来。`,`${friend.name}刚好路过花园，停在门边打了声招呼。你愿意让它进来坐坐吗？`,`门外传来一声问候。${friend.name}没有贸然进来，而是先等着你的回答。`];
- document.getElementById('modal').innerHTML=`<div class="muted">花园来访</div><h2>${friend.name}来看看你</h2><div class="big-art">${visitorArt(friend,0)}</div><p class="letter">${arrivals[Math.floor(Math.random()*arrivals.length)]}</p><p class="note">你可以欢迎${friend.name}进来坐坐，也可以婉拒这次来访。</p><div class="modal-actions"><button class="action" id="welcomeVisitor">欢迎</button><button id="declineVisitor">婉拒来访</button></div>`;
+ document.getElementById('modal').innerHTML=`<div class="muted">花园来访</div><h2>${friend.name}来看看你</h2><div class="big-art">${visitorArt(friend,0)}</div><p class="letter">${arrivals[Math.floor(Math.random()*arrivals.length)]}</p><p class="note">你可以欢迎${friend.name}进来坐坐，也可以婉拒这次来访。</p><div class="modal-actions"><button class="action" id="welcomeVisitor">迎客</button><button id="declineVisitor">婉拒来访</button></div>`;
  showModal();document.getElementById('welcomeVisitor').onclick=()=>welcomeSpontaneousVisitor(friend);document.getElementById('declineVisitor').onclick=()=>declineSpontaneousVisitor(friend);data.nextVisitorKnockAt=Date.now()+30000;save();
 }
 function giftOwnerFor(g){
