@@ -456,7 +456,7 @@ default: {const h=Array.from(String(g.id||g.name)).reduce((a,c)=>a+c.charCodeAt(
 }
 return `<svg class="${big?'':'mini-art'}" viewBox="0 0 64 64" role="img" aria-label="${g.name}" xmlns="http://www.w3.org/2000/svg"><path d="M7 50 Q15 47 22 51 T39 51 T57 49" fill="none" stroke="#b8b39a" stroke-width="1" opacity=".7"/>${body}</svg>`;
 }
-function gardenPeriod(){const mode=data.gardenTimeMode||'auto';if(mode!=='auto')return mode;const h=new Date().getHours();if(h>=5&&h<7)return 'dawn';if(h>=7&&h<10)return 'morning';if(h>=10&&h<13)return 'noon';if(h>=13&&h<16)return 'afternoon';if(h>=16&&h<19)return 'dusk';if(h>=19&&h<22)return 'night';if(h>=22||h<4)return 'deepnight';return 'night'}
+function gardenPeriod(){const mode=data.gardenTimeMode||'auto';if(mode!=='auto')return mode;const h=new Date().getHours();if(h>=5&&h<7)return 'dawn';if(h>=7&&h<11)return 'morning';if(h>=11&&h<13)return 'noon';if(h>=13&&h<17)return 'afternoon';if(h>=17&&h<19)return 'dusk';if(h>=19&&h<22)return 'night';if(h>=22||h<5)return 'deepnight';return 'night'}
 function periodLabel(period){return ({dawn:'清晨的花园',morning:'上午的花园',noon:'正午的花园',afternoon:'午后的花园',dusk:'傍晚的花园',night:'夜晚的花园',deepnight:'深夜的花园'})[period]||'今日的花园'}
 // 池塘及石岸的禁放区域：所有可拖动对象都必须留在陆地上。
 function isPondArea(x,y,pad=0){const rx=91+pad,ry=62+pad;return ((x-140)*(x-140))/(rx*rx)+((y-408)*(y-408))/(ry*ry)<=1;}
