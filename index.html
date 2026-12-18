@@ -519,7 +519,18 @@ function mergeTravelPack(pack){
  return {addedG,addedT,addedA};
 }
 async function travelTrip(){
- const btn=document.getElementById('travelBtn'),status=document.getElementById('travelStatus');if(btn.disabled)return;btn.disabled=true;btn.textContent='旅行团正在路上……';status.textContent='远方的风捎来消息，朋友们正在旅途中寻找值得分享的美好。';
+ const btn=document.getElementById('travelBtn'),status=document.getElementById('travelStatus');if(btn.disabled)return;btn.disabled=true;btn.textContent='旅行团正在路上……';
+ const journeyStages=[
+  '旅行团刚刚走出花园，沿着林间小路慢慢前进……',
+  '朋友们在溪边歇了歇脚，听见草丛里传来细碎的动静。',
+  '他们绕进了远方的小镇，正在集市和旧书摊之间寻找新鲜见闻。',
+  '天色渐渐柔和，大家交换着一路上的故事，也挑选想带回来的小惊喜。',
+  '旅行快到尾声了，朋友们正收拾行囊，准备踏上回花园的路。'
+ ];
+ status.textContent=journeyStages[0];
+ // 旅程持续约 5 分钟，每分钟推进一个阶段，让出发、探索与返程都有时间展开。
+ for(let i=1;i<journeyStages.length;i++){await new Promise(resolve=>setTimeout(resolve,60000));status.textContent=journeyStages[i];}
+ await new Promise(resolve=>setTimeout(resolve,60000));
  let result=null,online=false;
  try{const url=new URL('travel-updates.json',location.href);url.searchParams.set('v',Date.now());const res=await fetch(url,{cache:'no-store'});if(!res.ok)throw new Error('feed unavailable');result=await res.json();online=true;}catch(e){result=null;}
  const merged=mergeTravelPack(result||TRAVEL_PACK);
