@@ -15,6 +15,22 @@
   .task-row button{flex:0 0 auto}
 }
 .indoors-kicker{font-size:10px;letter-spacing:.16em;color:#9a927b;margin-bottom:8px}.indoor-friend{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #e9dfcd}.indoor-friend:last-child{border-bottom:0}.indoor-friend svg{width:48px;height:48px;flex:none}.indoor-friend .friend-copy{flex:1;min-width:0}.indoor-friend strong{font-size:14px;font-weight:normal}.indoor-friend small{display:block;font-size:12px;color:#8b8572;line-height:1.5;margin-top:3px}.indoor-friend button{font-size:12px;padding:7px 10px;flex:none}.indoor-recent-item{padding:9px 0;border-bottom:1px solid #e9dfcd;font-size:13px;line-height:1.65}.indoor-recent-item:last-child{border-bottom:0}.chat-log{display:flex;flex-direction:column;gap:9px;margin:14px 0}.chat-bubble{max-width:88%;padding:10px 12px;border-radius:12px;background:#eee8d9;line-height:1.7;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.chat-bubble.mine{align-self:flex-end;background:#dfe5d3}.chat-bubble.theirs{align-self:flex-start}.chat-compose{display:flex;gap:7px;align-items:flex-end}.chat-compose textarea{flex:1;min-width:0;resize:vertical;border:1px solid #d7c9ad;border-radius:8px;background:#fffdf7;padding:10px;font:inherit;line-height:1.6;color:var(--ink)}.call-screen{min-height:330px;border-radius:12px;background:linear-gradient(180deg,#e7e8d7,#f6ead8);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px}.call-screen svg{width:110px;height:110px}.call-pulse{width:12px;height:12px;border-radius:50%;background:#89906c;display:inline-block;margin-right:7px;box-shadow:0 0 0 5px #89906c22}.quick-replies,.call-choices{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.quick-replies button,.call-choices button{font-size:12px;line-height:1.45;padding:8px 10px;white-space:normal;text-align:left}.call-choices{justify-content:center}.call-choices button{background:#fffaf0;border-color:#d7c9ad}
+
+/* 紧凑聊天窗：缩小动物头像，并尽量让操作区在同一屏内。 */
+.modal.chat-modal{display:flex;flex-direction:column;gap:5px;max-height:calc(100dvh - 12px);overflow:hidden;padding:12px 15px calc(12px + env(safe-area-inset-bottom));}
+.chat-modal .chat-kicker{font-size:11px;line-height:1.3;margin:0;}
+.chat-modal .chat-title-row{display:flex;align-items:center;gap:9px;min-height:42px;}
+.chat-modal .chat-title-row h2{font-size:18px;margin:0;}
+.chat-modal .chat-avatar{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;flex:none;overflow:hidden;}
+.chat-modal .chat-avatar svg{width:40px!important;height:40px!important;max-width:40px;max-height:40px;}
+.chat-modal .chat-log{flex:1 1 auto;min-height:36px;max-height:25dvh;overflow:auto;margin:4px 0;gap:6px;}
+.chat-modal .chat-bubble{font-size:13px;line-height:1.5;padding:7px 9px;}
+.chat-modal .quick-replies{gap:5px;margin:3px 0;flex-shrink:0;}
+.chat-modal .quick-replies button{font-size:11px;line-height:1.35;padding:6px 8px;min-height:34px;}
+.chat-modal .chat-compose textarea{padding:7px 9px;line-height:1.4;min-height:38px;max-height:68px;}
+.chat-modal .chat-compose button,.chat-modal .modal-actions button{min-height:36px;padding:7px 12px;font-size:12px;}
+.chat-modal .modal-actions{margin-top:4px;gap:6px;flex-shrink:0;}
+@media(max-height:720px){.chat-modal .chat-log{max-height:18dvh}.chat-modal{padding-top:8px!important;padding-bottom:calc(8px + env(safe-area-inset-bottom))!important}.chat-modal .chat-bubble{padding:5px 8px}.chat-modal .quick-replies{margin:1px 0}}
 </style></head>
 <body><main class="app"><header class="top"><div><div class="brand">Echo</div><div class="sub">A SMALL PLACE TO GROW</div></div><div class="date" id="todayLabel"></div></header>
 <nav class="tabs"><button class="active" data-view="garden">花园</button><button data-view="indoors">室内</button><button data-view="tasks">小小任务</button><button data-view="collection">我的收藏</button><button data-view="calendar">我的故事</button></nav>
@@ -1280,7 +1296,8 @@ function openIndoorChat(name){
  const quickTexts=[{text:'你现在方便聊几句吗？',kind:null,key:'chat_time',slot:0},{text:'你这会儿有空打个电话吗？',kind:null,key:'chat_call',slot:0}];
  const draw=()=>{
   const messages=indoorMessages()[name]||[];const log=messages.map(m=>`<div class="chat-bubble ${m.from==='me'?'mine':'theirs'}">${indoorEscape(m.text)}</div>`).join('');
-  document.getElementById('modal').innerHTML=`<div class="muted">室内 · 发消息</div><h2>${indoorEscape(name)}</h2><div style="display:flex;align-items:center;gap:12px">${visitorArt(friend,0)}</div><div class="chat-log" id="indoorChatLog">${log||'<p class="muted">你们还没有在这里聊过天。</p>'}</div><p class="note">可以点选一句，也可以自己输入。</p><div class="quick-replies">${quickTexts.map((t,i)=>`<button type="button" data-chat-template="${i}">${indoorEscape(t.text)}</button>`).join('')}</div><div class="chat-compose"><textarea id="indoorCompose" rows="2" maxlength="500" placeholder="想对它说些什么……"></textarea><button class="action" id="indoorSend">发送</button></div><div class="modal-actions"><button id="littleCallBtn">打电话</button><button id="indoorChatClose">收起聊天</button></div>`;
+  document.getElementById('modal').innerHTML=`<div class="muted chat-kicker">室内 · 发消息</div><div class="chat-title-row"><span class="chat-avatar">${visitorArt(friend,0)}</span><h2>${indoorEscape(name)}</h2></div><div class="chat-log" id="indoorChatLog">${log||'<p class="muted">你们还没有在这里聊过天。</p>'}</div><div class="quick-replies">${quickTexts.map((t,i)=>`<button type="button" data-chat-template="${i}">${indoorEscape(t.text)}</button>`).join('')}</div><div class="chat-compose"><textarea id="indoorCompose" rows="2" maxlength="500" placeholder="想对它说些什么……"></textarea><button class="action" id="indoorSend">发送</button></div><div class="modal-actions"><button id="littleCallBtn">打电话</button><button id="indoorChatClose">收起聊天</button></div>`;
+  document.getElementById('modal').classList.add('chat-modal');
   document.getElementById('indoorChatClose').onclick=()=>{closeModal();renderIndoors();renderCalendar()};
   let selectedTemplateKind=null,selectedTemplateKey='manual',selectedTemplateSlot=0;const send=()=>{const input=document.getElementById('indoorCompose');const text=input.value.trim();if(!text)return;sendIndoorMessage(friend,text,selectedTemplateKind,selectedTemplateKey,selectedTemplateSlot);selectedTemplateKind=null;selectedTemplateKey='manual';selectedTemplateSlot=0;draw();const logBox=document.getElementById('indoorChatLog');if(logBox)logBox.scrollTop=logBox.scrollHeight;renderIndoors()};
   document.getElementById('indoorSend').onclick=send;
