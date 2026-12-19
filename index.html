@@ -769,8 +769,8 @@ async function travelTrip(){
  ];
  const journeyStages=journeyStageBanks.map((bank,index)=>chooseFreshReply('travel_stage_'+index,bank,8));
  status.textContent=(Array.isArray(data.travelCopyBank?.journey)&&data.travelCopyBank.journey.length?chooseFreshReply('travel_journey_status_new',data.travelCopyBank.journey,data.travelCopyBank.journey.length):null)||journeyStages[0];
- // 旅程总时长约 10 秒：快速展示沿途阶段，再带回旅行更新。
- for(let i=1;i<journeyStages.length;i++){await new Promise(resolve=>setTimeout(resolve,2000));status.textContent=journeyStages[i];}
+ // 旅行总时长约 1 分钟：分段展示沿途阶段，再带回旅行更新。
+ for(let i=1;i<journeyStages.length;i++){await new Promise(resolve=>setTimeout(resolve,60000/journeyStages.length));status.textContent=journeyStages[i];}
  await new Promise(resolve=>setTimeout(resolve,2000));
  let result=null,online=false;
  try{const url=new URL('travel-updates.json',location.href);url.searchParams.set('v',Date.now());const res=await fetch(url,{cache:'no-store'});if(!res.ok)throw new Error('feed unavailable');result=await res.json();online=true;}catch(e){result=null;}
@@ -1022,9 +1022,9 @@ function scheduleNextSpontaneousVisit(delay){data.nextVisitorKnockAt=Date.now()+
 function welcomeSpontaneousVisitor(friend){
  if(gardenIsFull()){document.getElementById('visitorText').textContent='花园已经满啦，等空出位置后，再邀请其他朋友进来吧。';scheduleNextSpontaneousVisit(180000);closeModal();return;}
  const position=gardenFreeVisitorPositions()[0];if(!position){document.getElementById('visitorText').textContent='花园已经满啦，等空出位置后，再邀请其他朋友进来吧。';scheduleNextSpontaneousVisit(180000);closeModal();return;}
- const visitor={...friend,id:'visitor_'+Date.now(),arrivedAt:Date.now(),expiresAt:Date.now()+90000,sceneLine:visitorCopy(friend,'scene'),scenePosition:position};
+ const visitor={...friend,id:'visitor_'+Date.now(),arrivedAt:Date.now(),expiresAt:Date.now()+10000,sceneLine:visitorCopy(friend,'scene'),scenePosition:position};
  data.activeVisitors??=[];data.activeVisitors.push(visitor);record('visit',`${friend.name}应邀来到花园。`);save();closeModal();renderAll();
- setTimeout(()=>{const before=(data.activeVisitors||[]).length;data.activeVisitors=(data.activeVisitors||[]).filter(v=>v.id!==visitor.id);if(before!==(data.activeVisitors||[]).length){const line=visitorFarewellLine(visitor,'natural');document.getElementById('visitorText').textContent=line;record('visit',line);save();renderAll();}},90000);
+ setTimeout(()=>{const before=(data.activeVisitors||[]).length;data.activeVisitors=(data.activeVisitors||[]).filter(v=>v.id!==visitor.id);if(before!==(data.activeVisitors||[]).length){const line=visitorFarewellLine(visitor,'natural');document.getElementById('visitorText').textContent=line;record('visit',line);save();renderAll();}},10000);
  scheduleNextSpontaneousVisit();
 }
 function declineSpontaneousVisitor(friend){
@@ -1065,7 +1065,7 @@ function inviteGiftOwner(g){
  if((data.travelingVisitorNames||[]).includes(friend.name)){notice(`${friend.name}正在旅行中`,`${friend.name}还在旅途中，等它回来后再邀请吧。`);return;}
  if(!gardenFreeVisitorPositions().length){notice('花园已经满啦','花园已经满啦，等空出位置后，再邀请其他朋友进来吧。');return;}
  const accepts=Math.random()<.82;const story=visitorCopy(friend,accepts?'accept':'decline');
- if(accepts){const position=gardenFreeVisitorPositions()[0];const visitor={...friend,id:'visitor_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),arrivedAt:Date.now(),expiresAt:Date.now()+90000,sceneLine:visitorCopy(friend,'scene'),scenePosition:position};data.activeVisitors??=[];data.activeVisitors.push(visitor);setTimeout(()=>{const before=(data.activeVisitors||[]).length;data.activeVisitors=(data.activeVisitors||[]).filter(v=>v.id!==visitor.id);if(before!==(data.activeVisitors||[]).length){const line=visitorFarewellLine(visitor,'natural');document.getElementById('visitorText').textContent=line;record('visit',line);save();renderAll();}},90000);}
+ if(accepts){const position=gardenFreeVisitorPositions()[0];const visitor={...friend,id:'visitor_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),arrivedAt:Date.now(),expiresAt:Date.now()+10000,sceneLine:visitorCopy(friend,'scene'),scenePosition:position};data.activeVisitors??=[];data.activeVisitors.push(visitor);setTimeout(()=>{const before=(data.activeVisitors||[]).length;data.activeVisitors=(data.activeVisitors||[]).filter(v=>v.id!==visitor.id);if(before!==(data.activeVisitors||[]).length){const line=visitorFarewellLine(visitor,'natural');document.getElementById('visitorText').textContent=line;record('visit',line);save();renderAll();}},10000);}
  record('visit',story);save();renderAll();
  modal.innerHTML=`<div class="muted">邀请主人做客</div><h2>${accepts?friend.name+'答应来花园了':friend.name+'这次没能来'}</h2><div class="big-art">${visitorArt(friend,0)}</div><p class="letter">${story}</p><div class="modal-actions"><button class="action" id="giftInviteResultClose">${accepts?'欢迎':'下次再约'}</button></div>`;
  showModal();document.getElementById('giftInviteResultClose').onclick=()=>{closeModal();renderAll()};
