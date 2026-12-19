@@ -990,10 +990,27 @@ function indoorMessages(){
  Object.values(result).forEach(msgs=>msgs.sort((a,b)=>(a.time||0)-(b.time||0)));
  return result;
 }
+function indoorFriendSignature(f){
+ const signatures={
+  '赤尾小狐狸':'喜欢在旧街巷里发现好吃的，也喜欢把小惊喜分享给朋友。',
+  '棕色兔子':'收集形状特别的叶子，相信慢慢走也能遇见好风景。',
+  '灰羽小鸟':'喜欢替朋友送信，也会把沿途的风声记在心里。',
+  '带麻绳的小刺猬':'喜欢做些结实又实用的小东西，做事不急不躁。',
+  '溪边老乌龟':'喜欢沿着溪水散步，记得每块暖石头的位置。',
+  '海边来的水獭':'喜欢海潮退去后的沙滩，也爱收集漂木和玻璃。',
+  '戴围巾的绵羊':'喜欢柔软的毛线、热茶，还有慢慢聊出来的故事。',
+  '带旅行册的浣熊':'喜欢记录旅途细节，总能发现别人错过的小线索。',
+  '白兔':'喜欢清晨的露水和安静的花丛，做事温柔又认真。',
+  '旧车站来的浣熊':'喜欢旧车站、旧明信片，以及每件旧物背后的故事。',
+  '蓝翅小鸟':'喜欢顺着风旅行，把远方的钟声带回来。',
+  '寻找细枝的小刺猬':'喜欢收集合适的细枝，把自然的小材料做成装饰。'
+ };
+ return f.signature||signatures[f.name]||f.mood||f.line||'喜欢把旅途里遇见的小事记下来。';
+}
 function renderIndoors(){
  const box=document.getElementById('indoorFriends');if(!box)return;
  const friends=indoorFriendDirectory();
- box.innerHTML=friends.length?friends.map((f,i)=>{const msgs=indoorMessages()[f.name]||[];const last=msgs[msgs.length-1];return `<div class="indoor-friend">${visitorArt(f,i)}<div class="friend-copy"><strong>${indoorEscape(f.name)}</strong><small>${last?indoorEscape(last.text):'可以发条消息，问问它现在方不方便。'}</small></div><button type="button" data-indoor-chat="${indoorEscape(f.name)}">收起聊天</button></div>`}).join(''):'<div class="empty">还没有朋友来花园做过客。等第一位小动物朋友来坐坐，它就会出现在这里。<br>不用着急。</div>';
+ box.innerHTML=friends.length?friends.map((f,i)=>{const signature=indoorFriendSignature(f);return `<div class="indoor-friend">${visitorArt(f,i)}<div class="friend-copy"><strong>${indoorEscape(f.name)}</strong><small>${indoorEscape(signature)}</small></div><button type="button" data-indoor-chat="${indoorEscape(f.name)}">发消息</button></div>`}).join(''):'<div class="empty">还没有朋友来花园做过客。等第一位小动物朋友来坐坐，它就会出现在这里。<br>不用着急。</div>';
  box.querySelectorAll('[data-indoor-chat]').forEach(b=>b.onclick=()=>openIndoorChat(b.dataset.indoorChat));
  const recent=document.getElementById('indoorRecent');const all=[];Object.entries(indoorMessages()).forEach(([name,msgs])=>(msgs||[]).forEach(m=>all.push({...m,name})));all.sort((a,b)=>(b.time||0)-(a.time||0));
  recent.innerHTML=all.length?all.slice(0,6).map(m=>`<div class="indoor-recent-item"><strong>${indoorEscape(m.name)}</strong> · ${indoorEscape(m.text)}</div>`).join(''):'<p class="muted">你和朋友们的聊天会留在这里。</p>';
@@ -1204,7 +1221,7 @@ function openIndoorChat(name){
  const quickTexts=[{text:'你现在方便聊几句吗？',kind:null,key:'chat_time',slot:0},{text:'你这会儿有空打个电话吗？',kind:null,key:'chat_call',slot:0}];
  const draw=()=>{
   const messages=indoorMessages()[name]||[];const log=messages.map(m=>`<div class="chat-bubble ${m.from==='me'?'mine':'theirs'}">${indoorEscape(m.text)}</div>`).join('');
-  document.getElementById('modal').innerHTML=`<div class="muted">室内 · 说起聊天</div><h2>${indoorEscape(name)}</h2><div style="display:flex;align-items:center;gap:12px">${visitorArt(friend,0)}<p class="muted">给它发条消息吧。它会告诉你现在是否方便。</p></div><div class="chat-log" id="indoorChatLog">${log||'<p class="muted">你们还没有在这里聊过天。</p>'}</div><p class="note">可以点选一句，也可以自己输入。</p><div class="quick-replies">${quickTexts.map((t,i)=>`<button type="button" data-chat-template="${i}">${indoorEscape(t.text)}</button>`).join('')}</div><div class="chat-compose"><textarea id="indoorCompose" rows="2" maxlength="500" placeholder="想对它说些什么……"></textarea><button class="action" id="indoorSend">发送</button></div><div class="modal-actions"><button id="littleCallBtn">打电话</button><button id="indoorChatClose">收起聊天</button></div>`;
+  document.getElementById('modal').innerHTML=`<div class="muted">室内 · 发消息</div><h2>${indoorEscape(name)}</h2><div style="display:flex;align-items:center;gap:12px">${visitorArt(friend,0)}<p class="muted">给它发条消息吧。它会告诉你现在是否方便。</p></div><div class="chat-log" id="indoorChatLog">${log||'<p class="muted">你们还没有在这里聊过天。</p>'}</div><p class="note">可以点选一句，也可以自己输入。</p><div class="quick-replies">${quickTexts.map((t,i)=>`<button type="button" data-chat-template="${i}">${indoorEscape(t.text)}</button>`).join('')}</div><div class="chat-compose"><textarea id="indoorCompose" rows="2" maxlength="500" placeholder="想对它说些什么……"></textarea><button class="action" id="indoorSend">发送</button></div><div class="modal-actions"><button id="littleCallBtn">打电话</button><button id="indoorChatClose">收起聊天</button></div>`;
   document.getElementById('indoorChatClose').onclick=()=>{closeModal();renderIndoors();renderCalendar()};
   let selectedTemplateKind=null,selectedTemplateKey='manual',selectedTemplateSlot=0;const send=()=>{const input=document.getElementById('indoorCompose');const text=input.value.trim();if(!text)return;sendIndoorMessage(friend,text,selectedTemplateKind,selectedTemplateKey,selectedTemplateSlot);selectedTemplateKind=null;selectedTemplateKey='manual';selectedTemplateSlot=0;draw();const logBox=document.getElementById('indoorChatLog');if(logBox)logBox.scrollTop=logBox.scrollHeight;renderIndoors()};
   document.getElementById('indoorSend').onclick=send;
