@@ -1,5 +1,5 @@
 {
-  "version": "1.7.0",
+  "version": "1.8.0",
   "updatedAt": "2026-12-19",
   "gifts": [
     {
@@ -418,7 +418,8 @@
         "fur": "#b9895b",
         "light": "#f0dfc2",
         "edge": "#805c3d"
-      }
+      },
+      "signature": "不急着回答，先听风把话说完。"
     },
     {
       "id": "trip_squirrel_amber",
@@ -432,7 +433,8 @@
         "fur": "#b97845",
         "light": "#ecd0a9",
         "edge": "#80502f"
-      }
+      },
+      "signature": "口袋不大，主意可不少。"
     },
     {
       "id": "trip_frog_rain",
@@ -446,7 +448,8 @@
         "fur": "#8eaa79",
         "light": "#d8e3b2",
         "edge": "#58744d"
-      }
+      },
+      "signature": "雨点一响，我的好心情就上线啦。"
     },
     {
       "id": "trip_duck_marigold",
@@ -460,7 +463,8 @@
         "fur": "#e5c96f",
         "light": "#fff0bd",
         "edge": "#9a8040"
-      }
+      },
+      "signature": "摇摇摆摆，也要大大方方。"
     },
     {
       "id": "trip_cat_linen",
@@ -474,7 +478,8 @@
         "fur": "#aaa19a",
         "light": "#eee4da",
         "edge": "#6d625b"
-      }
+      },
+      "signature": "我有自己的节奏，熟了就知道。"
     },
     {
       "id": "trip_animal_bluejay",
@@ -488,7 +493,8 @@
         "fur": "#7396b8",
         "light": "#e4edf4",
         "edge": "#4b6885"
-      }
+      },
+      "signature": "每封信都有去处，每份心意也一样。"
     },
     {
       "id": "trip_animal_snow_fox",
@@ -502,7 +508,8 @@
         "fur": "#d9cfc5",
         "light": "#f8f2e9",
         "edge": "#9e8c7e"
-      }
+      },
+      "signature": "绕一点路，常常会遇见惊喜。"
     },
     {
       "id": "trip_animal_cocoa_otter",
@@ -516,7 +523,8 @@
         "fur": "#9a725d",
         "light": "#ead2b8",
         "edge": "#654838"
-      }
+      },
+      "signature": "慢慢来，重要的东西不会漏掉。"
     },
     {
       "id": "trip_animal_lilac_cat",
@@ -530,7 +538,8 @@
         "fur": "#a99ab8",
         "light": "#e8dfed",
         "edge": "#70617f"
-      }
+      },
+      "signature": "不必一直热闹，真诚就好。"
     },
     {
       "id": "trip_animal_map_turtle",
@@ -544,7 +553,8 @@
         "fur": "#7f9c78",
         "light": "#d9e5c9",
         "edge": "#52684d"
-      }
+      },
+      "signature": "路线可以慢，方向要清楚。"
     },
     {
       "id": "trip_animal_paper_crane",
@@ -558,7 +568,8 @@
         "fur": "#c9a2a0",
         "light": "#f0deda",
         "edge": "#8c6664"
-      }
+      },
+      "signature": "风起时出发，风停时做梦。"
     },
     {
       "id": "trip_animal_amber_mouse",
@@ -572,7 +583,8 @@
         "fur": "#b58c68",
         "light": "#ead7b9",
         "edge": "#79583f"
-      }
+      },
+      "signature": "小小的发现，也值得认真记下。"
     }
   ],
   "tripBatches": [
@@ -688,7 +700,8 @@
             "fur": "#7396b8",
             "light": "#e4edf4",
             "edge": "#4b6885"
-          }
+          },
+          "signature": "每封信都有去处，每份心意也一样。"
         },
         {
           "id": "trip_animal_rainy_owl",
@@ -702,7 +715,8 @@
             "fur": "#8a9aa5",
             "light": "#e2e9eb",
             "edge": "#56636d"
-          }
+          },
+          "signature": "夜色很长，答案不必急着来。"
         }
       ],
       "tasks": {
@@ -887,7 +901,8 @@
             "fur": "#d9cfc5",
             "light": "#f8f2e9",
             "edge": "#9e8c7e"
-          }
+          },
+          "signature": "绕一点路，常常会遇见惊喜。"
         },
         {
           "id": "trip_animal_fern_mouse",
@@ -901,7 +916,8 @@
             "fur": "#b6a18a",
             "light": "#f0e4d5",
             "edge": "#78634e"
-          }
+          },
+          "signature": "把细节看清，日子就有意思。"
         }
       ],
       "tasks": {
@@ -1086,7 +1102,8 @@
             "fur": "#9a725d",
             "light": "#ead2b8",
             "edge": "#654838"
-          }
+          },
+          "signature": "慢慢来，重要的东西不会漏掉。"
         },
         {
           "id": "trip_animal_bookshop_cat",
@@ -1100,7 +1117,8 @@
             "fur": "#d58a54",
             "light": "#f5d7ad",
             "edge": "#92572f"
-          }
+          },
+          "signature": "慢热不是冷淡，只是认真挑选靠近谁。"
         }
       ],
       "tasks": {
@@ -1285,7 +1303,8 @@
             "fur": "#a99ab8",
             "light": "#e8dfed",
             "edge": "#70617f"
-          }
+          },
+          "signature": "不必一直热闹，真诚就好。"
         },
         {
           "id": "trip_animal_sunshine_lamb",
@@ -1299,7 +1318,8 @@
             "fur": "#e5d8c4",
             "light": "#fbf3e6",
             "edge": "#9b8974"
-          }
+          },
+          "signature": "今天也把一点好心情分给你。"
         }
       ],
       "tasks": {
@@ -1484,7 +1504,8 @@
             "fur": "#7f9c78",
             "light": "#d9e5c9",
             "edge": "#52684d"
-          }
+          },
+          "signature": "路线可以慢，方向要清楚。"
         },
         {
           "id": "trip_animal_cinnamon_bear",
@@ -1498,7 +1519,8 @@
             "fur": "#a8795a",
             "light": "#e8c9a9",
             "edge": "#6f4a35"
-          }
+          },
+          "signature": "不怕麻烦，慢慢修好就行。"
         }
       ],
       "tasks": {
@@ -1683,7 +1705,8 @@
             "fur": "#c9a2a0",
             "light": "#f0deda",
             "edge": "#8c6664"
-          }
+          },
+          "signature": "风起时出发，风停时做梦。"
         },
         {
           "id": "trip_animal_seafoam_seal",
@@ -1697,7 +1720,8 @@
             "fur": "#91b8c3",
             "light": "#e3f0f1",
             "edge": "#527e89"
-          }
+          },
+          "signature": "别催浪花，也别催自己。"
         }
       ],
       "tasks": {
@@ -1882,7 +1906,8 @@
             "fur": "#b58c68",
             "light": "#ead7b9",
             "edge": "#79583f"
-          }
+          },
+          "signature": "小小的发现，也值得认真记下。"
         },
         {
           "id": "trip_animal_ginkgo_badger",
@@ -1896,7 +1921,8 @@
             "fur": "#8e8176",
             "light": "#e3d8cb",
             "edge": "#5e5149"
-          }
+          },
+          "signature": "有些小事，我会记得很久。"
         }
       ],
       "tasks": {
@@ -2076,7 +2102,8 @@
             "fur": "#9eafb7",
             "light": "#e8eff0",
             "edge": "#657780"
-          }
+          },
+          "signature": "认准方向，也记得看看云。"
         },
         {
           "id": "trip_animal_weekly_08_02",
@@ -2090,7 +2117,8 @@
             "fur": "#9a8977",
             "light": "#e7d9c7",
             "edge": "#68584a"
-          }
+          },
+          "signature": "不完美没关系，值得的事慢慢做。"
         }
       ],
       "tasks": {
@@ -2255,7 +2283,8 @@
             "fur": "#9eafb7",
             "light": "#e8eff0",
             "edge": "#657780"
-          }
+          },
+          "signature": "风会变，方向由我自己认。"
         },
         {
           "id": "trip_animal_weekly_09_02",
@@ -2269,7 +2298,8 @@
             "fur": "#9a8977",
             "light": "#e7d9c7",
             "edge": "#68584a"
-          }
+          },
+          "signature": "日子不必赶，细节别错过。"
         }
       ],
       "tasks": {
@@ -2434,7 +2464,8 @@
             "fur": "#9eafb7",
             "light": "#e8eff0",
             "edge": "#657780"
-          }
+          },
+          "signature": "雨里也看得见路，只要抬头。"
         },
         {
           "id": "trip_animal_weekly_10_02",
@@ -2448,7 +2479,8 @@
             "fur": "#9a8977",
             "light": "#e7d9c7",
             "edge": "#68584a"
-          }
+          },
+          "signature": "我不急着下结论，先把故事听完。"
         }
       ],
       "tasks": {

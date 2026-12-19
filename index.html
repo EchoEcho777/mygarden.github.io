@@ -667,7 +667,7 @@ if(data.travelTasks){for(const k of ['bed','sit','stand','room','out','sleep']){
 
 function mergeTravelPack(pack){
  let addedG=0,addedT=0,addedA=0;
- if(pack&&Array.isArray(pack.animals)){data.discoveredAnimals??=[];for(const a of pack.animals){if(a&&a.id&&a.name&&a.species&&!data.discoveredAnimals.some(x=>x.id===a.id)&&!visitorFriends.some(x=>x.id===a.id)){const friend={...a};visitorFriends.push(friend);data.discoveredAnimals.push(friend);if(typeof ensureAnimalLanguageVersions==='function')ensureAnimalLanguageVersions(friend);addedA++;}}}
+ if(pack&&Array.isArray(pack.animals)){data.discoveredAnimals??=[];for(const a of pack.animals){if(a&&a.id&&a.name&&a.species&&!data.discoveredAnimals.some(x=>x.id===a.id)&&!visitorFriends.some(x=>x.id===a.id)){const friend={...a};visitorFriends.push(friend);data.discoveredAnimals.push(friend);if(typeof indoorFriendSignature==='function')indoorFriendSignature(friend);if(typeof ensureAnimalLanguageVersions==='function')ensureAnimalLanguageVersions(friend);addedA++;}}}
  if(pack&&Array.isArray(pack.gifts)){for(const g of pack.gifts){if(g&&g.id&&g.name&&!gifts.some(x=>x.id===g.id)){const item={...g,source:g.source||'一只不愿透露姓名、但有明确来历的小动物朋友',story:g.story||`“这份礼物来自${g.source||'一位不愿透露姓名的小动物朋友'}。它在旅途中认真挑选了这件小物，想把遇见的美好分享给你。”`,kind:g.kind||'旅行纪念',artType:g.artType||'keepsake'};gifts.push(item);addedG++;}}}
  if(pack&&pack.tasks){for(const k of ['bed','sit','stand','room','out','sleep']){const incoming=pack.tasks[k]||[];for(const t of incoming){if(Array.isArray(t)&&t.length>=2&&!taskBank[k].some(x=>x[0]===t[0])){taskBank[k].push([String(t[0]),String(t[1])]);addedT++;}}}}
  if(pack&&pack.departureTexts){data.travelCopyBank??={departure:[],journey:[],returned:[]};for(const t of pack.departureTexts)if(t&&!data.travelCopyBank.departure.includes(t))data.travelCopyBank.departure.push(String(t));}
@@ -992,20 +992,79 @@ function indoorMessages(){
 }
 function indoorFriendSignature(f){
  const signatures={
-  '赤尾小狐狸':'喜欢在旧街巷里发现好吃的，也喜欢把小惊喜分享给朋友。',
-  '棕色兔子':'收集形状特别的叶子，相信慢慢走也能遇见好风景。',
-  '灰羽小鸟':'喜欢替朋友送信，也会把沿途的风声记在心里。',
-  '带麻绳的小刺猬':'喜欢做些结实又实用的小东西，做事不急不躁。',
-  '溪边老乌龟':'喜欢沿着溪水散步，记得每块暖石头的位置。',
-  '海边来的水獭':'喜欢海潮退去后的沙滩，也爱收集漂木和玻璃。',
-  '戴围巾的绵羊':'喜欢柔软的毛线、热茶，还有慢慢聊出来的故事。',
-  '带旅行册的浣熊':'喜欢记录旅途细节，总能发现别人错过的小线索。',
-  '白兔':'喜欢清晨的露水和安静的花丛，做事温柔又认真。',
-  '旧车站来的浣熊':'喜欢旧车站、旧明信片，以及每件旧物背后的故事。',
-  '蓝翅小鸟':'喜欢顺着风旅行，把远方的钟声带回来。',
-  '寻找细枝的小刺猬':'喜欢收集合适的细枝，把自然的小材料做成装饰。'
+  "苔径小鹿":"不急着回答，先听风把话说完。",
+  "琥珀尾松鼠":"口袋不大，主意可不少。",
+  "雨声小青蛙":"雨点一响，我的好心情就上线啦。",
+  "金盏花小鸭":"摇摇摆摆，也要大大方方。",
+  "亚麻灰小猫":"我有自己的节奏，熟了就知道。",
+  "蓝羽邮差":"每封信都有去处，每份心意也一样。",
+  "雪绒小狐狸":"绕一点路，常常会遇见惊喜。",
+  "可可水獭":"慢慢来，重要的东西不会漏掉。",
+  "丁香猫":"不必一直热闹，真诚就好。",
+  "地图小乌龟":"路线可以慢，方向要清楚。",
+  "纸鸢小鸟":"风起时出发，风停时做梦。",
+  "琥珀小鼠":"小小的发现，也值得认真记下。",
+  "雨檐小猫头鹰":"夜色很长，答案不必急着来。",
+  "蕨叶小田鼠":"把细节看清，日子就有意思。",
+  "旧书店橘猫":"慢热不是冷淡，只是认真挑选靠近谁。",
+  "向阳小羊":"今天也把一点好心情分给你。",
+  "肉桂小熊":"不怕麻烦，慢慢修好就行。",
+  "海沫小海豹":"别催浪花，也别催自己。",
+  "银杏小獾":"有些小事，我会记得很久。",
+  "海港灯塔小海鸥":"认准方向，也记得看看云。",
+  "海港栗壳小獾":"不完美没关系，值得的事慢慢做。",
+  "山谷灯塔小海鸥":"风会变，方向由我自己认。",
+  "山谷栗壳小獾":"日子不必赶，细节别错过。",
+  "雨巷灯塔小海鸥":"雨里也看得见路，只要抬头。",
+  "雨巷栗壳小獾":"我不急着下结论，先把故事听完。",
+  "赤尾小狐狸":"今天也要给平凡的一天留个惊喜。",
+  "棕色兔子":"慢慢来嘛，好东西不会因为走得慢就错过。",
+  "灰羽小鸟":"风往哪边吹，我就把好消息带到哪边。",
+  "带麻绳的小刺猬":"话不多，答应的事会记得。",
+  "溪边老乌龟":"不赶路，也不怕晚。",
+  "海边来的水獭":"先笑一下，别的我们等会儿再说！",
+  "戴围巾的绵羊":"愿每个普通日子，都有一点软乎乎的光。",
+  "带旅行册的浣熊":"世界这么大，值得多看一眼。",
+  "白兔":"把心放轻一点，今天也会慢慢过去。",
+  "旧车站来的浣熊":"旧故事还没讲完，新故事已经在路上。",
+  "蓝翅小鸟":"把远方收进口袋，把此刻留给自己。",
+  "寻找细枝的小刺猬":"不完美也没关系，认真就很好。",
  };
- return f.signature||signatures[f.name]||f.mood||f.line||'喜欢把旅途里遇见的小事记下来。';
+ if(!f)return '今天也留一点空白给自己。';
+ // 如果旅行包为动物明确提供了签名，就优先采用它；这必须是动物自己的短句，而非爱好/资料介绍。
+ const supplied=[f.signature,f.personalSignature,f.qqSignature,f.wechatSignature].find(x=>typeof x==='string'&&x.trim());
+ if(supplied){const line=supplied.trim();data.animalSignatures??={};if(data.animalSignatures[f.name]!==line){data.animalSignatures[f.name]=line;save();}return line;}
+ if(signatures[f.name])return signatures[f.name];
+ data.animalSignatures??={};
+ if(data.animalSignatures[f.name])return data.animalSignatures[f.name];
+ // 新动物第一次进入朋友列表时，为它生成并保存一条独立的社交签名；后续刷新/回访不会改变。
+ // 语言从性格口吻库中选择，不写成“喜欢什么”的介绍。优先使用动物资料里的性格标签。
+ const voice=String(f.personality||f.character||f.traits||f.voice||f.motto||'');
+ const pools={
+  fox:['今天也要给平凡的一天留个惊喜。','偶尔绕点路，才容易遇见好玩的事。','我有小小的主意，也有大大的好奇心。','先把眼前过好，再去追下一阵风。','认真生活，偷偷期待。'],
+  rabbit:['慢一点嘛，喜欢的日子要慢慢过。','柔软一点，也是一种勇敢。','不赶时间，我有自己的节奏。','今天先照顾好心情。','小步子也能走到很远的地方。'],
+  bird:['风有消息，我就有方向。','把远方收进口袋，把此刻留给自己。','飞累了就停一停，不必解释。','今天也给天空留个位置。','愿每一次出发都有新的风景。'],
+  hedgehog:['慢热而已，不是不在乎。','话不多，答应的事会记得。','不擅长热闹，但很珍惜真心。','我的温柔不大声。','把重要的小事认真收好。'],
+  turtle:['不赶路，也不怕晚。','慢慢走，答案会跟上来。','不争快慢，只管走自己的路。','安静一点，也能听见远方。','把日子过稳，也是一种本事。'],
+  otter:['先笑一下，别的我们等会儿再说！','日子要过，也要记得玩。','开心不是奖励，是日常的一部分。','有趣的事，当然要分享。','今天也给快乐留个座位。'],
+  sheep:['愿温柔不必总有理由。','把今天轻轻放好。','心软一点，日子暖一点。','不必很耀眼，也可以很明亮。','愿每个普通日子都有一点光。'],
+  raccoon:['好奇心还没下班。','再看一眼，说不定有新发现。','世界的边角，也藏着故事。','我还没看够呢。','把小发现当作今日份宝藏。'],
+  deer:['安静观察，也认真生活。','不急着回答，先感受一下。','把细小的光收好。','温柔不代表没有主见。','我会慢慢靠近值得的事。'],
+  squirrel:['口袋很小，念头很多。','收好今天，再出发。','计划可以很多，快乐也要记得。','脑袋里又冒出一个新点子。','小小的储备，大大的安心。'],
+  frog:['有话直说，开心也直说。','雨会停，故事继续。','不必完美，先活泼起来！','今天也要精神一点。','偶尔跳出老路线，看看新风景。'],
+  duck:['不绕弯子，先把日子过好。','摇摇摆摆也算在前进。','有点小脾气，也有大方的心。','想说的话，我会好好说。','不装镇定，照样往前走。'],
+  cat:['我有自己的节奏，谢谢理解。','不必时时热闹，舒服就好。','先观察，再决定要不要靠近。','喜欢安静，也不拒绝真诚。','边界清楚，心意也是真的。']
+ };
+ const general=['今天的心情，留给懂的人。','不必事事解释，日子会替我作答。','认真一点生活，松弛一点呼吸。','有自己的节奏，也有自己的答案。','把小小的喜欢，过成日常。','偶尔沉默，不代表没有故事。','愿意真诚，也记得保护自己。','今天先这样，明天继续长大。','世界很大，我慢慢认识它。','不追着热闹跑，也不会错过真心。','把普通的一天，过出自己的样子。','我在慢慢成为自己喜欢的模样。'];
+ let pool=pools[f.species]||general;
+ // 若动物有明确性格标签，用它为候选句排序，仍只展示签名短句，不把标签当介绍文案。
+ const seedText=String(f.id||f.name||'new-animal')+'|'+voice;
+ const seed=seedText.split('').reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,7);
+ const used=new Set([...Object.values(signatures),...Object.entries(data.animalSignatures).filter(([name])=>name!==f.name).map(([,line])=>line)]);
+ let candidates=[...pool.slice(seed%pool.length),...pool.slice(0,seed%pool.length),...general];
+ let line=candidates.find(x=>!used.has(x));
+ if(!line){line=general.find(x=>!used.has(x))||`我有自己的节奏，也有自己的小宇宙。`+(Object.keys(data.animalSignatures).length%9? '':' ✦');}
+ data.animalSignatures[f.name]=line;save();return line;
 }
 function renderIndoors(){
  const box=document.getElementById('indoorFriends');if(!box)return;
@@ -1340,7 +1399,7 @@ let observedLocalDate=iso(new Date());setInterval(()=>{const now=new Date(),loca
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.view));if(b.dataset.view==='calendar')renderCalendar();if(b.dataset.view==='indoors')renderIndoors()});document.querySelectorAll('#states button').forEach(b=>b.onclick=()=>{data.state=b.dataset.state;save();makeTasks();renderTasks()});document.getElementById('newTasks').onclick=()=>{makeTasks();renderTasks()};document.getElementById('travelBtn').onclick=travelTrip;document.getElementById('prevMonth').onclick=()=>{month.setMonth(month.getMonth()-1);renderCalendar()};document.getElementById('nextMonth').onclick=()=>{month.setMonth(month.getMonth()+1);renderCalendar()};
 
 // 恢复此前旅行解锁、保存在本机的动物朋友，避免刷新后丢失。
-(data.discoveredAnimals||[]).forEach(a=>{if(a&&a.id&&!visitorFriends.some(f=>f.id===a.id))visitorFriends.push(a)});
+(data.discoveredAnimals||[]).forEach(a=>{if(a&&a.id&&!visitorFriends.some(f=>f.id===a.id))visitorFriends.push(a);if(a&&a.name&&typeof indoorFriendSignature==='function')indoorFriendSignature(a)});
 // 邀请按钮通过 HTML onclick 直接调用，避免依赖后续事件绑定。
 function gardenFreeVisitorPositions(){
  // 所有到访动物共用同一套空位判断：礼物、棕色兔子和已在园中的朋友都不能被覆盖。
