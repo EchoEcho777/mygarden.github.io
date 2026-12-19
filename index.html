@@ -1106,8 +1106,15 @@ const indoorBusyActivities={
  cat:[{key:'nap-place',chat:'我正在把窗台收拾舒服一点，弄好以后再来找你。',call:'我还在整理窗台，等找好舒服的位置再打给你。'},{key:'neighbor',chat:'我正在替邻居看一会儿门，等它回来就联系你。',call:'我答应帮邻居看门，现在不方便离开，等它回来我再打给你。'}]
 };
 function indoorAvailability(friend){
- // 空闲状态和正在做的事一起保存；同一 30 秒窗口内，聊天与电话必须描述同一件事。
+ // 同一 30 秒窗口内，聊天与电话必须描述同一件事；已进入花园的朋友视为正在陪你，电话必定接通。
  data.indoorAvailability??={};const now=Date.now();let state=data.indoorAvailability[friend.name];
+ const isInGarden=activeGardenVisitors().some(v=>v.name===friend.name);
+ if(isInGarden){
+  if(!state||state.available!==true||state.activity!=='free'||!Number.isFinite(Number(state.until))||Number(state.until)<=now){
+   state={available:true,activity:'free',until:now+30000};data.indoorAvailability[friend.name]=state;save();
+  }
+  return state;
+ }
  if(!state||!Number.isFinite(Number(state.until))||Number(state.until)<=now){
   const available=Math.random()>=.34;const activities=indoorBusyActivities[friend.species]||indoorBusyActivities.rabbit;
   state={available,activity:available?'free':activities[Math.floor(Math.random()*activities.length)].key,until:now+30000};
