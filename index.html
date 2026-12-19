@@ -380,6 +380,12 @@ const TRAVEL_PACK={
  {id:'trip_gift_olive_soap',name:'橄榄花香皂',art:'',desc:'包在旧式印花纸里的小块植物皂，带有淡淡草木香。',kind:'日常小物',source:'一只旅行到南方村庄的小狐狸',story:'“村里的小作坊用橄榄油做皂。老板把包装纸折得像一朵花，我觉得很适合你。”',artType:'soap'},
  {id:'trip_gift_mosaic',name:'马赛克小瓷片',art:'',desc:'几块蓝白色小瓷片拼成一枚不规则的花形装饰。',kind:'花园装饰',source:'一只参观过旧城工坊的水獭朋友',story:'“我在旧城的马赛克工坊看见师傅把碎瓷片变成花。它们有自己的来处，也可以在你的花园找到位置。”',artType:'mosaic'},
  {id:'trip_gift_woven_charm',name:'山地织纹挂饰',art:'',desc:'用自然色棉线编成的小挂饰，图案灵感来自当地传统织纹。',kind:'旅行纪念',source:'一只不愿透露姓名、在旅途中结识手艺人的小动物朋友',story:'“我先听手艺人讲了纹样的含义，再买下这件挂饰。它是一份有来历的旅行纪念，不是凭空出现的神秘物品。”',artType:'charm'}
+ ,{id:'trip_gift_riverstone_token',name:'溪纹小石牌',art:'',desc:'一枚圆润的小石牌，表面绘着浅蓝色水纹。',kind:'旅行纪念',source:'溪边小镇的手作摊主',story:'“我在溪边的小摊看见它，水纹画得很随意，却让我想起那段慢下来的路。我想把这份安静带回花园。”',artType:'pebble'}
+ ,{id:'trip_gift_sunlit_paper_tag',name:'日光纸吊牌',art:'',desc:'一张厚实的暖白色纸吊牌，边缘压着细细的花纹。',kind:'纸品收藏',source:'旧城文具铺的店主',story:'“店主说它原本用来系在礼物包装上。我喜欢纸面上的细纹，就把它带回来，等它自己找到合适的位置。”',artType:'tag'}
+ ],
+ animals:[
+ {id:'trip_fallback_animal_cloud_mouse',name:'云团小鼠',species:'mouse',mood:'喜欢收集轻柔的颜色，也会把路边的小发现记在心里。',accept:'云团小鼠把小布包放在花园门边，探头看了看周围，随后轻轻走进来，想找个安静的地方歇脚。',decline:'云团小鼠今天还想整理旅行册里的小纸片，便先把邀请收好，等下次再来。',line:'云团小鼠把一张小纸片压平，认真看了看上面的纹路。',palette:{fur:'#b9b0a4',light:'#eee8df',edge:'#82776b'}},
+ {id:'trip_fallback_animal_river_wren',name:'溪岸小鹪鹩',species:'bird',mood:'喜欢听溪水和风声，走到陌生地方也总能发现细小的趣味。',accept:'溪岸小鹪鹩落在花园门边，抖了抖翅膀上的风，随后好奇地看看花草，愿意留下来聊聊路上的见闻。',decline:'溪岸小鹪鹩还想去附近看看夕阳，便把邀请记在心里，约好改天再来。',line:'溪岸小鹪鹩歪着头听了一会儿风声，像是认出了熟悉的旋律。',palette:{fur:'#8fa99a',light:'#e2eee5',edge:'#597565'}}
  ],
  tasks:{
  bed:[['给自己一个轻轻的点头','不需要证明什么，点一下头就好。'],['感受枕头托住头部','留意一秒钟就可以。'],['想象一种喜欢的花香','不必真的有花。'],['松开手里的力气','如果手正握着东西，轻轻放松即可。'],['把注意力放在一件柔软物品上','看一看或摸一下都可以。']],
@@ -390,6 +396,32 @@ const TRAVEL_PACK={
 };
 
 const defaultState={state:null,completed:0,owned:[],placed:[],events:{},lastVisit:null,visitors:[],activeVisitors:[],grown:{},dailyDone:{},taskDay:null,gardenBuilt:false};let data=load(),tasks=[],month=new Date(),selectedDay=iso(new Date()),giftUnlocked=false;function load(){try{const raw=localStorage.getItem('myGardenSave');const saved=raw?JSON.parse(raw):{};let d={...defaultState,...saved};/* 旧版本会在打开页面时自动绘制花园；为已有存档做一次兼容迁移，只有全新存档才保持未建造状态。 */if(raw&&saved.gardenBuilt===undefined)d.gardenBuilt=true;if(!d.dailyDone)d.dailyDone={};if(d.taskDay!==iso(new Date())){d.taskDay=iso(new Date());d.dailyDone[d.taskDay]=[]}return d}catch(e){return {...defaultState,taskDay:iso(new Date()),dailyDone:{[iso(new Date())]:[]}}}}function todayDone(){const key=iso(new Date());if(data.taskDay!==key){data.taskDay=key;data.dailyDone[key]=[];tasks=[];save()}data.dailyDone[key]??=[];return data.dailyDone[key]}function save(){try{localStorage.setItem('myGardenSave',JSON.stringify(data));return true}catch(e){console.warn('My Garden：当前浏览环境无法写入本地存储，页面仍可继续显示。',e);return false}}function iso(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}function record(type,text){const d=iso(new Date());data.events[d]??=[];data.events[d].push({type,text,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});save()}function dispositionInfo(id){return (data.giftDisposition||{})[id]||{count:0,lastDate:null}}function uniqueGift(){const today=new Date();const ownedIds=new Set((data.owned||[]).map(o=>o.id));const placedIds=new Set(data.placed||[]);const pool=gifts.filter(g=>{/* 图鉴里已有的礼物绝不重复赠送；摆在花园里的礼物也绝不重复。只有退还或丢弃后，才按冷却规则重新进入赠礼池。 */if(ownedIds.has(g.id)||placedIds.has(g.id))return false;const h=dispositionInfo(g.id);if(h.count>=3)return false;if(h.lastDate){const elapsed=(today-new Date(h.lastDate+'T00:00:00'))/86400000;if(elapsed<3)return false;}return true});return pool.length?pool[Math.floor(Math.random()*pool.length)]:null}
+
+// 扩充基础库存：这些内容常驻在本地基础库中，不依赖每周旅行包是否已经触发。
+const BASE_LIBRARY_EXPANSION={
+ gifts:[
+ {id:'base_gift_moon_postcard',name:'月亮邮局明信片',art:'',desc:'一张奶油色卡纸明信片，角落印着小小的月亮邮戳。',kind:'纸品收藏',source:'住在山坡邮局附近的小兔子',story:'“我在山坡邮局看见这张明信片。邮戳上的月亮很小，我觉得它适合把一个安静的夜晚带回花园。”',artType:'postcard'},
+ {id:'base_gift_blue_cup',name:'雾蓝小陶杯',art:'',desc:'一只釉色像薄雾一样柔和的小陶杯。',kind:'陶器',source:'拜访山间陶坊的刺猬朋友',story:'“陶坊师傅让我看了它的釉色变化。我挑了这只雾蓝色的小杯子，想把那间安静作坊的午后分享给你。”',artType:'cup'},
+ {id:'base_gift_leaf_stamp',name:'银杏叶印章',art:'',desc:'一枚小小的木柄印章，印面是一片银杏叶。',kind:'手工文具',source:'喜欢收集旧文具的浣熊',story:'“我在旧文具摊遇见它。摊主说印面是照着一片真正的银杏叶刻出来的，我把它带回来给花园添一点秋天的颜色。”',artType:'wood'},
+ {id:'base_gift_lilac_ribbon',name:'丁香色织带',art:'',desc:'一段丁香紫色的细织带，边缘有细密的织纹。',kind:'手工材料',source:'在布料集市闲逛的小狐狸',story:'“我在布料集市摸了好几种织带，最后选了这段丁香色的。它可以系在信封上，也可以只是安静地收在盒子里。”',artType:'cloth'},
+ {id:'base_gift_tiny_lantern',name:'纸窗小灯',art:'',desc:'一盏带有小窗格纹样的纸灯摆件。',kind:'花园装饰',source:'拜访纸艺工坊的灰羽小鸟',story:'“纸艺师傅把窗格一格格裁出来，灯光透过时会留下细细的影子。我把它带回来，希望花园的夜晚也有一盏温柔的小灯。”',artType:'lantern'}
+ ],
+ animals:[
+ {id:'base_animal_moss_hedgehog',name:'苔藓小刺猬',species:'hedgehog',mood:'喜欢在安静的角落收集颜色和纹理。',accept:'小刺猬把小布包放在脚边，轻轻走进花园。它想找一处能观察叶片纹理的地方，也愿意分享旅途中的手工故事。',decline:'小刺猬今天还想把收集来的叶片分好类，便先把邀请认真收进小本子里，约好下次再来。',line:'它把一片小叶子放在掌心，认真端详着。',palette:{fur:'#a99a7e',light:'#e8ddc8',edge:'#75634f'}},
+ {id:'base_animal_postal_sparrow',name:'邮差小麻雀',species:'bird',mood:'记性很好，喜欢把朋友们的消息送到合适的地方。',accept:'小麻雀抖了抖翅膀，把小邮包放在门边。它愿意在花园里歇一会儿，也想听听大家最近的故事。',decline:'小麻雀还有几封信要送，便把这次邀请记在心里，答应送完信再来拜访。',line:'它站在枝头，像是在确认下一封信的地址。',palette:{fur:'#b58b63',light:'#f1dfbd',edge:'#77583e'}}
+ ],
+ tasks:{
+ bed:[['把被子轻轻拉到舒服的位置','只调整身边这一小块，不需要起身。'],['让头部找到一个被支撑的位置','稍微挪一下枕头就算完成。'],['看一眼窗帘或墙面的颜色','看见就好，不用分析。'],['让手掌摊开几秒','如果舒服，再自然放下。'],['给自己留出十秒不回应消息的时间','暂时不处理也可以。'],['听听房间里最轻的一种声音','听到一点就算完成。'],['轻轻转动一下脚踝','幅度以舒服为准，不舒服就跳过。'],['把身边一件柔软的东西摸一下','只感受它的触感就好。'],['在心里说出此刻的一个需要','比如水、休息或安静。'],['把肩膀往舒服的位置放一放','不需要刻意挺直身体。']],
+ sleep:[['把手机放到伸手可及但不必握着的位置','放下就算完成，不要求立刻睡着。'],['把闹钟确认好一次','确认后就不必反复检查。'],['调暗房间里一盏灯','如果不方便调整，可以跳过。'],['让舌头和下颌放松一下','自然松开即可。'],['把明天要用的一件东西放在心里记下','不必现在起身准备。'],['给今天画一个小小的句号','在心里说一句“今天到这里”。'],['把被角盖到舒服的位置','只调整一点点就可以。'],['把视线从屏幕移开几秒','看向暗一点的地方即可。'],['允许一件未完成的小事留到明天','现在不需要解决它。'],['轻轻呼出一口气','不必深呼吸，也不必数拍子。']],
+ sit:[['在纸上画一个小圆点','一个点就是完整的任务。'],['给喜欢的图片加进一个收藏夹','只收一张，不必整理全部。'],['把护手霜挤出一点点','涂不涂完由你决定。'],['翻开一本书读一句话','读到这里就可以合上。'],['挑一种颜色放在手边','看一眼或画一笔都可以。'],['给自己倒半杯喜欢的饮品','倒好就算完成。'],['把一个小物件转过来看看背面','留意一个细节就好。'],['在备忘录里写下一个喜欢的词','不需要组成句子。'],['给一小块图案涂上一个色块','只涂一小处，不必完成整张。'],['选一首想听的歌并点开','听几秒也算，不要求听完。']],
+ room:[['把洗澡用的毛巾拿到手边','只拿出来就算完成，不要求马上洗澡。'],['把护肤品放到看得见的位置','只移动一件，不需要全套护肤。'],['给桌面腾出手掌大小的一块空处','只移动一两件物品即可。'],['把一件衣物挂起来或叠一下','只处理一件，不延伸成整理衣柜。'],['拿出一张纸和一支笔','准备好就可以停下。'],['把水杯放到容易拿到的地方','不要求现在喝完一整杯。'],['找出一个手工材料放在桌上','只找一样，不要求开始做完整作品。'],['把窗帘打开一点点','以自己舒服和安全为准。'],['把一份水果拿出来放好','洗好或放到看得见的位置即可。'],['把垃圾袋口收拢一下','只做眼前这一步，不要求打扫整个房间。']],
+ out:[['看看附近一扇窗里的颜色','不需要停留或拍照。'],['在安全的位置站稳一下再继续','如果环境不合适，就不做这项。'],['留意一片叶子的边缘形状','只观察，不采摘。'],['把包带调整到不勒肩的位置','调整一次就算完成。'],['喝一口随身带的水','有水且方便时再做。'],['找一处能让你舒服停留的地方','不需要走远，也不必消费。'],['记住路上一个喜欢的小细节','颜色、光影或形状都可以。'],['确认自己现在是否需要休息','按真实感受决定，不强迫继续走。'],['看看天空的一小块','不需要寻找特别的景色。'],['把脚步放慢几步','以安全和舒服为先。']]
+ }
+};
+gifts.push(...BASE_LIBRARY_EXPANSION.gifts.filter(x=>!gifts.some(g=>g.id===x.id)));
+visitorFriends.push(...BASE_LIBRARY_EXPANSION.animals.filter(x=>!visitorFriends.some(a=>a.id===x.id)));
+for(const k of Object.keys(BASE_LIBRARY_EXPANSION.tasks)){for(const t of BASE_LIBRARY_EXPANSION.tasks[k])if(!taskBank[k].some(x=>x[0]===t[0]))taskBank[k].push(t);}
+
 const defaultSource='一位不愿透露姓名、但有明确来历的小动物朋友';
 function storyForGift(g){
  const n=g.name||'这件小物', src=g.source||defaultSource, type=g.artType||g.kind||'';
@@ -599,8 +631,9 @@ function mergeTravelPack(pack){
  if(pack&&Array.isArray(pack.animals)){data.discoveredAnimals??=[];for(const a of pack.animals){if(a&&a.id&&a.name&&a.species&&!data.discoveredAnimals.some(x=>x.id===a.id)&&!visitorFriends.some(x=>x.id===a.id)){const friend={...a};visitorFriends.push(friend);data.discoveredAnimals.push(friend);addedA++;}}}
  if(pack&&Array.isArray(pack.gifts)){for(const g of pack.gifts){if(g&&g.id&&g.name&&!gifts.some(x=>x.id===g.id)){const item={...g,source:g.source||'一只不愿透露姓名、但有明确来历的小动物朋友',story:g.story||`“这份礼物来自${g.source||'一位不愿透露姓名的小动物朋友'}。它在旅途中认真挑选了这件小物，想把遇见的美好分享给你。”`,kind:g.kind||'旅行纪念',artType:g.artType||'keepsake'};gifts.push(item);addedG++;}}}
  if(pack&&pack.tasks){for(const k of ['bed','sleep','sit','room','out']){const incoming=pack.tasks[k]||[];for(const t of incoming){if(Array.isArray(t)&&t.length>=2&&!taskBank[k].some(x=>x[0]===t[0])){taskBank[k].push([String(t[0]),String(t[1])]);addedT++;}}}}
- // 每趟旅行都会把见闻化成滋养型微任务，不以是否带回礼物为前提。
- addedT+=addTravelMicrotasks();
+ if(pack&&pack.departureTexts){data.travelCopyBank??={departure:[],journey:[],returned:[]};for(const t of pack.departureTexts)if(t&&!data.travelCopyBank.departure.includes(t))data.travelCopyBank.departure.push(String(t));}
+ if(pack&&pack.journeyTexts){data.travelCopyBank??={departure:[],journey:[],returned:[]};for(const t of pack.journeyTexts)if(t&&!data.travelCopyBank.journey.includes(t))data.travelCopyBank.journey.push(String(t));}
+ if(pack&&pack.returnTexts){data.travelCopyBank??={departure:[],journey:[],returned:[]};for(const t of pack.returnTexts)if(t&&!data.travelCopyBank.returned.includes(t))data.travelCopyBank.returned.push(String(t));}
  return {addedG,addedT,addedA};
 }
 function composeTravelLetter(returned){
@@ -671,7 +704,7 @@ async function travelTrip(){
  const tripCount=Math.min(shuffled.length, Math.max(1, Math.ceil(shuffled.length*0.35)));
  const tripPool=shuffled.slice(0,tripCount);
  data.travelingVisitorNames=tripPool.map(f=>f.name);save();
- status.textContent=chooseFreshReply('travel_departure_status',[
+ status.textContent=(Array.isArray(data.travelCopyBank?.departure)&&data.travelCopyBank.departure.length?chooseFreshReply('travel_departure_status_new',data.travelCopyBank.departure,data.travelCopyBank.departure.length):null)||chooseFreshReply('travel_departure_status',[
   `旅行团已经出发！这次有 ${tripPool.length} 位朋友去旅行，其他朋友仍留在花园，可以继续邀请。`,
   `背包和小水壶都准备好了，${tripPool.length} 位朋友已经踏上旅途。留在花园的朋友会照常生活。`,
   `一阵风吹过花园门口，旅行团出发啦。这次同行的是 ${tripPool.length} 位朋友，剩下的伙伴暂时留守。`,
@@ -737,15 +770,50 @@ async function travelTrip(){
   ]
  ];
  const journeyStages=journeyStageBanks.map((bank,index)=>chooseFreshReply('travel_stage_'+index,bank,8));
- status.textContent=journeyStages[0];
- // 旅程持续约 5 分钟，每分钟推进一个阶段，让出发、探索与返程都有时间展开。
- for(let i=1;i<journeyStages.length;i++){await new Promise(resolve=>setTimeout(resolve,60000));status.textContent=journeyStages[i];}
- await new Promise(resolve=>setTimeout(resolve,60000));
+ status.textContent=(Array.isArray(data.travelCopyBank?.journey)&&data.travelCopyBank.journey.length?chooseFreshReply('travel_journey_status_new',data.travelCopyBank.journey,data.travelCopyBank.journey.length):null)||journeyStages[0];
+ // 旅程总时长约 10 秒：快速展示沿途阶段，再带回旅行更新。
+ for(let i=1;i<journeyStages.length;i++){await new Promise(resolve=>setTimeout(resolve,2000));status.textContent=journeyStages[i];}
+ await new Promise(resolve=>setTimeout(resolve,2000));
  let result=null,online=false;
  try{const url=new URL('travel-updates.json',location.href);url.searchParams.set('v',Date.now());const res=await fetch(url,{cache:'no-store'});if(!res.ok)throw new Error('feed unavailable');result=await res.json();online=true;}catch(e){result=null;}
- const merged=mergeTravelPack(result||TRAVEL_PACK);
- if(merged.addedG||merged.addedT||merged.addedA){record('travel','小动物们带着旅途中的新发现回来了，也把沿途遇见的细小美好留在了花园里。');save();if(data.state)makeTasks();try{renderAll()}catch(e){console.error('My Garden 初始化失败：',e);const scene=document.getElementById('scene');if(scene&&!scene.innerHTML){try{scene.innerHTML=sceneSVG()}catch(sceneError){console.error('花园绘制失败：',sceneError);scene.innerHTML='<div class="empty">花园暂时没有加载出来。请刷新页面重试；如果仍然空白，请把浏览器控制台中的错误发给我。</div>'}}}}
- status.textContent=chooseFreshReply('travel_return_status_new',[
+ const sourcePack=result||TRAVEL_PACK;
+ // 每周内容包是一整个随机素材池，不再按固定批次顺序发放。
+ // 同一周内礼物、动物、微任务尽量不重复；更换 updatedAt 后才开启新一周的素材池。
+ const shuffleItems=(items)=>[...items].sort(()=>Math.random()-0.5);
+ const sampleItems=(items,count)=>shuffleItems(items).slice(0,count);
+ const batches=Array.isArray(sourcePack.tripBatches)?sourcePack.tripBatches:[];
+ let tripPack;
+ if(batches.length){
+  const version=String((sourcePack.version||'current')+'_'+(sourcePack.updatedAt||''));
+  if(data.travelPoolVersion!==version){data.travelPoolVersion=version;data.travelUsedGiftIds=[];data.travelUsedAnimalIds=[];data.travelUsedTaskNames=[];}
+  data.travelUsedGiftIds??=[];data.travelUsedAnimalIds??=[];data.travelUsedTaskNames??=[];
+  const allGifts=batches.flatMap(b=>Array.isArray(b.gifts)?b.gifts:[]);
+  const allAnimals=batches.flatMap(b=>Array.isArray(b.animals)?b.animals:[]);
+  const giftMap=new Map(allGifts.filter(x=>x&&x.id).map(x=>[x.id,x]));
+  const animalMap=new Map(allAnimals.filter(x=>x&&x.id).map(x=>[x.id,x]));
+  const unusedGifts=[...giftMap.values()].filter(x=>!data.travelUsedGiftIds.includes(x.id));
+  const unusedAnimals=[...animalMap.values()].filter(x=>!data.travelUsedAnimalIds.includes(x.id));
+  const pickedGifts=sampleItems(unusedGifts,10);
+  const pickedAnimals=sampleItems(unusedAnimals,2);
+  data.travelUsedGiftIds.push(...pickedGifts.map(x=>x.id));
+  data.travelUsedAnimalIds.push(...pickedAnimals.map(x=>x.id));
+  const taskPack={};
+  for(const k of ['bed','sleep','sit','room','out']){
+   const candidates=batches.flatMap(b=>(b.tasks&&Array.isArray(b.tasks[k]))?b.tasks[k]:[]).filter(t=>Array.isArray(t)&&t.length>=2&&!data.travelUsedTaskNames.includes(String(t[0])));
+   const picked=sampleItems(candidates,1);
+   taskPack[k]=picked;
+   data.travelUsedTaskNames.push(...picked.map(t=>String(t[0])));
+  }
+  const copyPool=(key)=>[...new Set(batches.flatMap(b=>Array.isArray(b[key])?b[key]:[]).filter(Boolean).map(String))];
+  tripPack={id:`random_${version}_${data.travelUsedGiftIds.length}`,gifts:pickedGifts,animals:pickedAnimals,tasks:taskPack,
+   departureTexts:copyPool('departureTexts'),journeyTexts:copyPool('journeyTexts'),returnTexts:copyPool('returnTexts'),story:'朋友们从本周的旅行素材池里随机发现了新的小物、伙伴与故事。'};
+  save();
+ }else{tripPack=sourcePack;}
+ const merged=mergeTravelPack(tripPack);
+ const allReturnTexts=tripPack&&Array.isArray(tripPack.returnTexts)?tripPack.returnTexts:[];
+ const batchCopy=allReturnTexts.length?chooseFreshReply('travel_return_random_pool',allReturnTexts,allReturnTexts.length):null;
+ if(merged.addedG||merged.addedT||merged.addedA){record('travel','小动物们带着旅途中的新发现回来了，也把沿途遇见的细小美好留在了花园里。');save();try{renderAll()}catch(e){console.error('My Garden 初始化失败：',e);const scene=document.getElementById('scene');if(scene&&!scene.innerHTML){try{scene.innerHTML=sceneSVG()}catch(sceneError){console.error('花园绘制失败：',sceneError);scene.innerHTML='<div class="empty">花园暂时没有加载出来。请刷新页面重试；如果仍然空白，请把浏览器控制台中的错误发给我。</div>'}}}}
+ status.textContent=batchCopy||chooseFreshReply('travel_return_status_new',[
   '朋友们带着新的见闻回来了，花园里也多了些值得期待的小惊喜。',
   '旅行团回到熟悉的小路上，背包里装着新发现，大家也想慢慢把故事讲出来。',
   '远方的风暂时停在花园门口。朋友们已经回来，一些旅途中的细节还在旅行册里等着被翻开。',
@@ -755,18 +823,10 @@ async function travelTrip(){
 ],6);
  data.travelingVisitorNames=[];save();btn.textContent='小动物旅行团出发';btn.disabled=false;
  // 旅行结束后只在按钮下方更新见闻，不弹出确认窗口。
- // 每次归来都刷新当前任务，让旅途见闻自然融入后续的小任务。
- if(data.state)makeTasks();
+ // 旅行归来不刷新当前微任务，避免每次旅行都打乱正在看的任务。
  try{renderAll()}catch(e){console.error('旅行归来后刷新花园失败：',e)}
  data.travelingVisitorNames=[];save();
- status.textContent=chooseFreshReply('travel_return_status_new',[
-  '朋友们带着新的见闻回来了，花园里也多了些值得期待的小惊喜。',
-  '旅行团回到熟悉的小路上，背包里装着新发现，大家也想慢慢把故事讲出来。',
-  '远方的风暂时停在花园门口。朋友们已经回来，一些旅途中的细节还在旅行册里等着被翻开。',
-  '熟悉的花草映入眼帘，朋友们终于回家了。这趟旅程留下了几件新东西，也留下不少故事。',
-  '旅行团回来了！有人惦记着沿途的风景，有人记得一间小店，大家都带回了自己的小小收获。',
-  '朋友们把行囊放在门边，准备把这次路上遇见的惊喜慢慢整理出来。'
- ],6);
+ // 归来文案已在上方展示，避免重复覆盖。
  btn.textContent='小动物旅行团出发';btn.disabled=false;save();
 }
 function renderTasks(){document.querySelectorAll('#states button').forEach(b=>b.classList.toggle('selected',b.dataset.state===data.state));let intro=data.state==='sleep'?'这里是睡前的小步骤：先安顿好手机，再让身体松下来，最后就可以关灯休息。无需全做，也不用为了打卡耽误睡觉。':data.state?'给你准备了几件轻轻的小事。做不了的话，换一个就好。':'先选一个状态，我再给你准备小任务。';document.getElementById('taskIntro').textContent=intro;document.getElementById('progressBar').style.width=(data.completed%3)/3*100+'%';document.getElementById('progressText').textContent=`本轮已完成 ${data.completed%3} / 3 件小事。完成三件，就会收到一份礼物。`;let list=document.getElementById('taskList');if(!data.state){list.innerHTML='<div class="empty">没有需要完成的事。<br>先选上面最接近你现在状态的一项吧。</div>';return}list.innerHTML=tasks.length?tasks.map((t,i)=>`<div class="task-row"><div class="task-copy"><strong>${t[0]}</strong><small>${t[1]}${data.state==='sleep'&&i===tasks.length-1?' 点下后就可以直接去做，不必回来打卡。':''}</small></div><button data-done="${i}">${data.state==='sleep'&&i===tasks.length-1?'晚安，去做吧':'我做到了'}</button></div>`).join(''):'<div class="empty">今天这些小任务已经完成啦。<br>可以休息一下，明天会有新的任务。</div>';list.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>completeTask(Number(b.dataset.done)))}
