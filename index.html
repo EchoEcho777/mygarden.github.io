@@ -530,27 +530,38 @@ return `<svg viewBox="0 0 480 560" role="img" aria-label="静态手绘风格的�
 <!-- small rustic bench --> <g stroke="#8b6d50" stroke-width="4" stroke-linecap="round"><path d="M332 405 L327 432 M380 405 L385 432 M327 405 L384 405 M330 396 L382 396"/></g><g stroke="#b18b63" stroke-width="6" stroke-linecap="round"><path d="M328 394 L385 394 M331 402 L382 402"/></g>
 <!-- small brown rabbit, quiet and unobtrusive; its place can be changed by hand --> <g class="draggable-rabbit" transform="translate(${Number(data.rabbitPosition?.x)||285} ${Number(data.rabbitPosition?.y)||442})" style="cursor:grab;touch-action:none" aria-label="拖动棕色兔子"><ellipse cx="0" cy="0" rx="13" ry="9" fill="#a9784f"/><circle cx="10" cy="-8" r="7" fill="#b9855a"/><ellipse cx="7" cy="-19" rx="3.5" ry="9" transform="rotate(-12 7 -19)" fill="#a9784f"/><ellipse cx="14" cy="-18" rx="3" ry="8" transform="rotate(12 14 -18)" fill="#c99583"/><circle cx="13" cy="-9" r="1.2" fill="#46352a"/><path d="M-7 7 Q-2 12 4 7" fill="none" stroke="#8a5d3c" stroke-width="2"/></g>
 <!-- garden label --> <text x="18" y="30" font-family="Georgia,serif" font-size="13" fill="${night?'#f2e6c8':'#52634f'}" letter-spacing="2">MON PETIT JARDIN</text></svg>`}
+function randomVisitorStayDuration(){
+ // 每位访客随机停留 8–40 秒，不设统一的固定离开秒数。
+ return 8000+Math.floor(Math.random()*32001);
+}
 function visitorArrivalTime(v,now=Date.now()){
  let t=Number(v.arrivedAt);
  if(!Number.isFinite(t)||t<=0){t=now;v.arrivedAt=t;}
  return t;
 }
+function ensureVisitorDeadline(v,now=Date.now()){
+ const arrived=visitorArrivalTime(v,now);
+ const oldDeadline=Number(v.expiresAt);
+ // 不沿用旧版固定时长或超出 8–40 秒范围的期限。
+ const oldDuration=oldDeadline-arrived;
+ if(!Number.isFinite(oldDeadline)||oldDeadline<=0||oldDuration<8000||oldDuration>40000){
+   v.arrivedAt=now;
+   v.expiresAt=now+randomVisitorStayDuration();
+ }
+ return Number(v.expiresAt);
+}
 function activeGardenVisitors(){
  const now=Date.now();
- data.activeVisitors=(data.activeVisitors||[]).filter(v=>{
-   const deadline=visitorArrivalTime(v,now)+10000;
-   v.expiresAt=deadline;
-   return deadline>now;
- });
+ data.activeVisitors=(data.activeVisitors||[]).filter(v=>ensureVisitorDeadline(v,now)>now);
  return data.activeVisitors;
 }
-// 访客到达后严格停留 10 秒；旧版没有到达时间的记录只保留 10 秒，不会被反复延长。
+// 每位小动物独立随机停留 8–40 秒；到期后自动离开。
 function expireGardenVisitors(){
  const now=Date.now();
  const visitors=data.activeVisitors||[];
- const expired=visitors.filter(v=>visitorArrivalTime(v,now)+10000<=now);
+ const expired=visitors.filter(v=>ensureVisitorDeadline(v,now)<=now);
  if(!expired.length)return;
- data.activeVisitors=visitors.filter(v=>visitorArrivalTime(v,now)+10000>now);
+ data.activeVisitors=visitors.filter(v=>ensureVisitorDeadline(v,now)>now);
  const last=expired[expired.length-1];
  const line=visitorFarewellLine(last,'natural');
  const text=document.getElementById('visitorText');
@@ -1052,7 +1063,8 @@ function scheduleNextSpontaneousVisit(delay){data.nextVisitorKnockAt=Date.now()+
 function welcomeSpontaneousVisitor(friend){
  if(gardenIsFull()){document.getElementById('visitorText').textContent='花园已经满啦，等空出位置后，再邀请其他朋友进来吧。';scheduleNextSpontaneousVisit(180000);closeModal();return;}
  const position=gardenFreeVisitorPositions()[0];if(!position){document.getElementById('visitorText').textContent='花园已经满啦，等空出位置后，再邀请其他朋友进来吧。';scheduleNextSpontaneousVisit(180000);closeModal();return;}
- const visitor={...friend,id:'visitor_'+Date.now(),arrivedAt:Date.now(),expiresAt:Date.now()+10000,sceneLine:visitorCopy(friend,'scene'),scenePosition:position};
+ const arrivedAt=Date.now();
+ const visitor={...friend,id:'visitor_'+arrivedAt,arrivedAt,expiresAt:arrivedAt+randomVisitorStayDuration(),sceneLine:visitorCopy(friend,'scene'),scenePosition:position};
  data.activeVisitors??=[];data.activeVisitors.push(visitor);record('visit',`${friend.name}应邀来到花园。`);save();closeModal();renderAll();
  setTimeout(()=>expireGardenVisitors(),Math.max(0,visitor.expiresAt-Date.now()));
  scheduleNextSpontaneousVisit();
@@ -1080,7 +1092,7 @@ function spontaneousVisitCheck(){
  showModal();
  document.getElementById('welcomeVisitor').onclick=()=>welcomeSpontaneousVisitor(friend);
  document.getElementById('declineVisitor').onclick=()=>declineSpontaneousVisitor(friend);
- // 若没有回应，来访邀请 10 秒后自动结束，不让弹窗一直停留。
+ // 若没有回应，来访邀请 20 秒后自动结束，给你更充裕的回应时间。
  const pendingVisitorName=friend.name;
  setTimeout(()=>{
    const back=document.getElementById('modalBack');
@@ -1091,10 +1103,10 @@ function spontaneousVisitCheck(){
    if(!data.spontaneousVisitorsToday.includes(pendingVisitorName))data.spontaneousVisitorsToday.push(pendingVisitorName);
    const text=document.getElementById('visitorText');
    if(text)text.textContent=`${pendingVisitorName}等了一会儿，见你没有回应，便轻轻道别，改天再来。`;
-   record('visit',`${pendingVisitorName}等候 10 秒后自行离开。`);
+   record('visit',`${pendingVisitorName}等候 20 秒后自行离开。`);
    save();
    renderAll();
- },10000);
+ },20000);
  data.nextVisitorKnockAt=Date.now()+30000;
  save();
 }
