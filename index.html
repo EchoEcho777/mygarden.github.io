@@ -17,7 +17,7 @@
 </style></head>
 <body><main class="app"><header class="top"><div><div class="brand">My Garden</div><div class="sub">A SMALL PLACE TO GROW</div></div><div class="date" id="todayLabel"></div></header>
 <nav class="tabs"><button class="active" data-view="garden">花园</button><button data-view="tasks">小小任务</button><button data-view="collection">我的收藏</button><button data-view="calendar">我的故事</button></nav>
-<section class="view active" id="garden"><div class="scene" id="scene"><div class="garden-building" role="status" aria-live="polite"><span class="building-flower" aria-hidden="true">✿</span><strong>给自己留一小片温柔的地方</strong><span>这里不必立刻变得完美。先从一片草地、一缕阳光开始，慢慢把喜欢的东西放进来。</span><button class="action" type="button" data-build-garden onclick="buildGardenNow(this)">建造我的花园</button></div></div><div class="scene-caption"><span id="timeMood">今日的花园</span><span>慢慢来就好</span></div><p class="time-hint" style="padding:0 4px">按住花园里的礼物，就能把它拖到喜欢的位置。</p><div class="time-control"><label for="gardenTimeSelect">花园时光</label><select id="gardenTimeSelect" aria-label="选择花园时段"><option value="auto">跟随当地时间</option><option value="dawn">清晨</option><option value="morning">上午</option><option value="noon">正午</option><option value="afternoon">午后</option><option value="dusk">傍晚</option><option value="night">夜晚</option><option value="deepnight">深夜</option></select><span class="time-hint" id="timeHint">天空会随着你设备的当地时间变化。</span></div><div class="paper-card"><h2 class="section-title">小动物们旅行团</h2><p class="muted">朋友们出发去旅行啦。回来时，也许会带来新的礼物、新的故事和新的见闻。</p><button class="action" id="travelBtn">小动物旅行团出发</button><p class="note" id="travelStatus">远方的风捎来消息，朋友们也许正把旅途中的惊喜装进行囊。</p></div><div class="paper-card"><h2 class="section-title">花园里的小伙伴</h2><p class="muted" id="visitorText">今天的花园很安静，也许有朋友会来坐坐。</p><div class="garden-items" id="visitors"></div><div class="modal-actions"><button id="decorateBtn">布置花园</button></div></div><div class="paper-card"><h2 class="section-title">我的收纳柜</h2><p class="muted">还留在你身边的礼物，会安静地收在这里。喜欢哪一件，再把它请到花园里；不必一次整理完。</p><div class="garden-items" id="pocket"></div></div></section>
+<section class="view active" id="garden"><div class="scene" id="scene"><div class="garden-building" role="status" aria-live="polite"><span class="building-flower" aria-hidden="true">✿</span><strong>给自己留一小片温柔的地方</strong><span>这里不必立刻变得完美。先从一片草地、一缕阳光开始，慢慢把喜欢的东西放进来。</span><button class="action" type="button" data-build-garden onclick="buildGardenNow(this)">建造我的花园</button></div></div><div class="scene-caption"><span id="timeMood">今日的花园</span><span>慢慢来就好</span></div><p class="time-hint" style="padding:0 4px">按住花园里的礼物，就能把它拖到喜欢的位置。</p><div class="time-control"><label for="gardenTimeSelect">花园时光</label><select id="gardenTimeSelect" aria-label="选择花园时段"><option value="auto">跟随当地时间</option><option value="dawn">清晨</option><option value="morning">上午</option><option value="noon">正午</option><option value="afternoon">午后</option><option value="dusk">傍晚</option><option value="night">夜晚</option><option value="deepnight">深夜</option></select><span class="time-hint" id="timeHint">天空会随着你设备的当地时间变化。</span></div><div class="paper-card"><h2 class="section-title">小动物们旅行团</h2><p class="muted">朋友们出发去旅行啦。回来时，也许会带来新的礼物、新的故事和新的见闻。</p><button class="action" id="travelBtn" type="button" onclick="travelTrip().catch(handleTravelTripError)">小动物旅行团出发</button><p class="note" id="travelStatus">远方的风捎来消息，朋友们也许正把旅途中的惊喜装进行囊。</p></div><div class="paper-card"><h2 class="section-title">花园里的小伙伴</h2><p class="muted" id="visitorText">今天的花园很安静，也许有朋友会来坐坐。</p><div class="garden-items" id="visitors"></div><div class="modal-actions"><button id="decorateBtn">布置花园</button></div></div><div class="paper-card"><h2 class="section-title">我的收纳柜</h2><p class="muted">还留在你身边的礼物，会安静地收在这里。喜欢哪一件，再把它请到花园里；不必一次整理完。</p><div class="garden-items" id="pocket"></div></div></section>
 <section class="view" id="tasks"><div class="paper-card"><h2 class="section-title">先看看，你现在是什么状态？</h2><p class="muted">选一个最接近的就好。任务可以随时更换，不需要解释原因。</p><div class="status-grid" id="states"><button data-state="bed">🛏️<br>躺在床上，不太想动</button><button data-state="sleep">🌙<br>躺在床上，准备睡觉</button><button data-state="sit">☕<br>能坐起来，但不想走动</button><button data-state="room">🌿<br>可以在房间里走动</button><button data-state="out">☁️<br>我现在在外面</button></div></div><div class="paper-card"><h2 class="section-title">今天的小小任务</h2><p class="muted" id="taskIntro">选好状态后，我会给你一些轻轻的建议。</p><div class="progress"><span id="progressBar"></span></div><div class="muted" id="progressText">完成三件小事，就能收到一份礼物。</div><div id="taskList"></div><div class="modal-actions"><button id="newTasks">换一组任务</button></div><p class="note">可以随时换一组任务，不需要解释原因。完成三件小事后，朋友就会送来一份礼物。</p></div></section>
 <section class="view" id="collection"><div class="paper-card"><h2 class="section-title">我的收藏</h2><p class="muted">每一份礼物都有自己的小故事。收藏不需要集齐，也没有期限。</p><div class="muted" id="collectionCount"></div></div><div class="grid" id="giftGrid"></div></section>
 <section class="view" id="calendar"><div class="paper-card"><div class="month-head"><button id="prevMonth">‹</button><h2 class="section-title" id="monthTitle">花园手记</h2><button id="nextMonth">›</button></div><div class="calendar" id="calendarGrid"></div></div><div class="paper-card"><h2 class="section-title" id="dayTitle">花园手记</h2><div id="dayDetails" class="muted">翻到某一天，看看那时的你来过这里、做过什么，或收到过怎样的心意。每一页都算数。</div></div></section>
@@ -418,9 +418,6 @@ const BASE_LIBRARY_EXPANSION={
  out:[['看看附近一扇窗里的颜色','不需要停留或拍照。'],['在安全的位置站稳一下再继续','如果环境不合适，就不做这项。'],['留意一片叶子的边缘形状','只观察，不采摘。'],['把包带调整到不勒肩的位置','调整一次就算完成。'],['喝一口随身带的水','有水且方便时再做。'],['找一处能让你舒服停留的地方','不需要走远，也不必消费。'],['记住路上一个喜欢的小细节','颜色、光影或形状都可以。'],['确认自己现在是否需要休息','按真实感受决定，不强迫继续走。'],['看看天空的一小块','不需要寻找特别的景色。'],['把脚步放慢几步','以安全和舒服为先。']]
  }
 };
-gifts.push(...BASE_LIBRARY_EXPANSION.gifts.filter(x=>!gifts.some(g=>g.id===x.id)));
-visitorFriends.push(...BASE_LIBRARY_EXPANSION.animals.filter(x=>!visitorFriends.some(a=>a.id===x.id)));
-for(const k of Object.keys(BASE_LIBRARY_EXPANSION.tasks)){for(const t of BASE_LIBRARY_EXPANSION.tasks[k])if(!taskBank[k].some(x=>x[0]===t[0]))taskBank[k].push(t);}
 
 const defaultSource='一位不愿透露姓名、但有明确来历的小动物朋友';
 function storyForGift(g){
@@ -602,6 +599,11 @@ const visitorFriends=[
  {name:'寻找细枝的小刺猬',species:'hedgehog',mood:'正在找一种适合做秋日挂饰的细枝。',accept:'小刺猬把挑来的细枝放在脚边，答应进来歇一歇。它想看看花园里有没有适合做小挂饰的自然材料，但会先问过你。',decline:'小刺猬还差几根细枝就能完成答应朋友的挂饰，只好先把今天的邀请收好。它说等手工做完，会带着新故事来拜访。',line:'它靠着长椅坐好，把细枝整齐地放在一旁。'}
  ]
 
+// 依赖 gifts、visitorFriends、taskBank 均完成初始化后，再合并扩充内容。
+gifts.push(...BASE_LIBRARY_EXPANSION.gifts.filter(x=>!gifts.some(g=>g.id===x.id)));
+visitorFriends.push(...BASE_LIBRARY_EXPANSION.animals.filter(x=>!visitorFriends.some(a=>a.id===x.id)));
+for(const k of Object.keys(BASE_LIBRARY_EXPANSION.tasks)){for(const t of BASE_LIBRARY_EXPANSION.tasks[k])if(!taskBank[k].some(x=>x[0]===t[0]))taskBank[k].push(t);}
+
 // 旅行见闻沉淀成滋养型微任务：只需启动一下，不要求做完整件事。
 const TRAVEL_MICROTASKS={
  bed:[['把被角理顺一点','只整理手边的一小块，不必起身。'],['轻轻活动一下手指','张开再放松一次就好。'],['闭眼歇几秒','不要求睡着，只让眼睛休息一下。'],['听一小段喜欢的声音','听几秒就算，不必听完整首。'],['看一眼房间里的光','留意一下光线就好。'],['想起一样喜欢的小东西','在心里想到它就完成了。'],['轻轻伸一下脚背','幅度很小也可以，不舒服就跳过。'],['让肩膀靠稳一点','调整到舒服的位置即可。']],
@@ -695,8 +697,14 @@ function composeTravelLetter(returned){
  data.replyHistory[key]=[...recent,signature].slice(-20);return letter;
 }
 
+function handleTravelTripError(err){
+ console.error('My Garden：旅行团出发失败',err);
+ const btn=document.getElementById('travelBtn'),status=document.getElementById('travelStatus');
+ if(status)status.textContent='刚才出发时遇到一点小问题，朋友们还在花园里。请再试一次；如果反复出现，请刷新页面。';
+ if(btn){btn.disabled=false;btn.textContent='小动物旅行团出发';}
+}
 async function travelTrip(){
- const btn=document.getElementById('travelBtn'),status=document.getElementById('travelStatus');if(btn.disabled)return;btn.disabled=true;btn.textContent='小动物旅行团在路上……';
+ const btn=document.getElementById('travelBtn'),status=document.getElementById('travelStatus');if(!btn||!status)throw new Error('旅行按钮或状态提示未找到');if(btn.disabled)return;btn.disabled=true;btn.textContent='小动物旅行团在路上……';
  // 每次出发都随机挑选一部分当前不在花园做客的朋友旅行；其他朋友留在家中，旅途中仍可邀请。
  const alreadyVisiting=new Set(activeGardenVisitors().map(v=>v.name));
  const eligible=visitorFriends.filter(f=>!alreadyVisiting.has(f.name));
