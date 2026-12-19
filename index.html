@@ -975,13 +975,16 @@ function friendReturnReply(g,how){
  ];return chooseFreshReply(how==='return'?'gift-return':'gift-discard',lines,5);
 }
 function thankGift(g){
+ const unknownOwner=!giftOwnerFor(g);
  const previous=(data.thanks||[]).filter(t=>t.giftId===g.id).slice(-1)[0];
- document.getElementById('modal').innerHTML=`<div class="muted">写一封小小的回信</div><h2>向${g.source||'送礼的朋友'}表达感谢</h2><div class="big-art">${giftIllustration(g,true)}</div><p class="muted">${g.name}让你很喜欢。你可以写下自己的心意，不必写得很漂亮，真诚就好。</p><div style="margin:14px 0 8px"><div class="muted" style="margin-bottom:8px">不想打字？选一句喜欢的心意</div><div class="thank-templates" style="display:flex;flex-wrap:wrap;gap:7px"><button type="button" data-thank-template="simple">轻轻说声谢谢</button><button type="button" data-thank-template="love">告诉朋友我很喜欢</button><button type="button" data-thank-template="thoughtful">感谢对方的用心</button><button type="button" data-thank-template="keepsake">我会好好珍藏</button><button type="button" data-thank-template="warm">这份礼物让我很开心</button></div></div><textarea id="thankMessage" rows="4" maxlength="240" placeholder="谢谢你为我挑选这份礼物……" style="display:block;width:100%;box-sizing:border-box;border:1px solid #d7c9ad;border-radius:7px;background:#fffdf7;padding:12px;font:inherit;line-height:1.7;color:var(--ink);resize:vertical">${previous?previous.message.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'):''}</textarea><p class="note">这封回信会留在你的花园故事里。它是花园中的互动记录，不会发送到现实世界中的联系人。</p><div class="modal-actions"><button class="action" id="sendThanks">把心意送出去</button><button id="cancelThanks">再想一想</button></div>`;
+ document.getElementById('modal').innerHTML=`<div class="muted">${unknownOwner?'把感谢留在心里':'写一封小小的回信'}</div><h2>${unknownOwner?'向匿名的送礼者表达感谢':`向${g.source||'送礼的朋友'}表达感谢`}</h2><div class="big-art">${giftIllustration(g,true)}</div><p class="muted">${unknownOwner?`这份${g.name}暂时还不知道是谁送来的。你可以把感谢留在这里，不会收到对方的回应。`:`${g.name}让你很喜欢。你可以写下自己的心意，不必写得很漂亮，真诚就好。`}</p><div style="margin:14px 0 8px"><div class="muted" style="margin-bottom:8px">不想打字？选一句喜欢的心意</div><div class="thank-templates" style="display:flex;flex-wrap:wrap;gap:7px"><button type="button" data-thank-template="simple">轻轻说声谢谢</button><button type="button" data-thank-template="love">告诉朋友我很喜欢</button><button type="button" data-thank-template="thoughtful">感谢对方的用心</button><button type="button" data-thank-template="keepsake">我会好好珍藏</button><button type="button" data-thank-template="warm">这份礼物让我很开心</button></div></div><textarea id="thankMessage" rows="4" maxlength="240" placeholder="谢谢你为我挑选这份礼物……" style="display:block;width:100%;box-sizing:border-box;border:1px solid #d7c9ad;border-radius:7px;background:#fffdf7;padding:12px;font:inherit;line-height:1.7;color:var(--ink);resize:vertical">${previous?previous.message.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'):''}</textarea><p class="note">这封回信会留在你的花园故事里。它是花园中的互动记录，不会发送到现实世界中的联系人。</p><div class="modal-actions"><button class="action" id="sendThanks">把心意送出去</button><button id="cancelThanks">再想一想</button></div>`;
  showModal();document.getElementById('cancelThanks').onclick=closeModal;
- const thankTemplates={simple:'谢谢你送我这份礼物，我很开心。',love:`我真的很喜欢这份${g.name}，谢谢你特意为我挑选。`,thoughtful:'能感受到你挑选礼物时的用心，谢谢你把这份心意带给我。',keepsake:'这是一份让我很喜欢的礼物，我会好好珍藏它。谢谢你！',warm:'收到这份礼物的时候，我心里暖暖的。谢谢你想到我。'};
+ const thankTemplates=unknownOwner?{simple:'谢谢你留下这份礼物，它让我很开心。',love:`我很喜欢这份${g.name}。虽然还不知道你是谁，还是想认真地说声谢谢。`,thoughtful:'不知道是哪位小动物送来的，但我能感受到这份心意。谢谢你。',keepsake:'我会好好收着这份礼物，也把这份温暖记在心里。',warm:'收到这份礼物时，心里暖了一下。希望你也正度过一个不错的日子。'}:{simple:'谢谢你送我这份礼物，我很开心。',love:`我真的很喜欢这份${g.name}，谢谢你特意为我挑选。`,thoughtful:'能感受到你挑选礼物时的用心，谢谢你把这份心意带给我。',keepsake:'这是一份让我很喜欢的礼物，我会好好珍藏它。谢谢你！',warm:'收到这份礼物的时候，我心里暖暖的。谢谢你想到我。'};
  document.querySelectorAll('[data-thank-template]').forEach(b=>b.onclick=()=>{const box=document.getElementById('thankMessage');box.value=thankTemplates[b.dataset.thankTemplate]||'';box.blur();});
- document.getElementById('sendThanks').onclick=()=>{const message=document.getElementById('thankMessage').value.trim();if(!message){document.getElementById('thankMessage').focus();document.getElementById('thankMessage').placeholder='可以写一句简单的感谢，再送出这封回信。';return;}
- data.thanks??=[];data.thanks.push({giftId:g.id,giftName:g.name,friend:g.source,message,date:iso(new Date())});record('thanks',`向${g.source||'朋友'}表达感谢：${g.name}——${message}`);save();const friendReply=friendThanksReply(g,message);data.thanks[data.thanks.length-1].reply=friendReply;save();document.getElementById('modal').innerHTML=`<div class="muted">回信已经收好</div><h2>${g.source||'朋友'}的回信</h2><div class="big-art">${giftIllustration(g,true)}</div><p class="letter">${friendReply}</p><p class="note">这段来往已经记进「我的故事」。不必每次都写信，想说的时候再说就好。</p><div class="modal-actions"><button class="action" id="thanksDone">收好回信</button></div>`;document.getElementById('thanksDone').onclick=()=>{closeModal();renderAll()};renderAll();};
+ document.getElementById('sendThanks').onclick=()=>{const message=document.getElementById('thankMessage').value.trim();if(!message){document.getElementById('thankMessage').focus();document.getElementById('thankMessage').placeholder='可以写一句简单的感谢，再送出这份心意。';return;}
+ data.thanks??=[];const thanksRecord={giftId:g.id,giftName:g.name,friend:unknownOwner?'暂时不知名的送礼者':g.source,message,date:iso(new Date()),anonymous:unknownOwner};data.thanks.push(thanksRecord);record('thanks',`${unknownOwner?'向不知名的送礼者':'向'+(g.source||'朋友')}表达感谢：${g.name}——${message}`);save();
+ if(unknownOwner){const quietNotes=[ '窗外的风慢了下来，花叶轻轻摇晃。感谢的话留在这里，沿着一段尚未相识的路，通向那只不知名的小动物。至于未来能否相遇，还没有答案。', '阳光落在窗沿，几片叶子随风轻响。写下的感谢暂时没有去处，像一封没有地址的信，静静等候某个未知的日子。', '花园里传来细细的风声，枝头的光影缓缓移动。那份感谢已经写下，只是送礼者的名字仍藏在故事之外。', '风从花丛间穿过，阳光停在桌边。感谢的话留在了花园里，至于那只小动物会不会在某一天知晓，仍是一个未解的谜。', '午后的光线落在叶片上，远处传来轻轻的鸟鸣。没有署名的礼物与感谢并排留在这里，未来是否会有交集，暂时无人知晓。', '窗边的薄纱微微拂动，花影落在地面。那份感谢没有寄往明确的方向，只在安静的花园里，留下了一小段温柔的文字。'];const warmNote=quietNotes[Math.floor(Math.random()*quietNotes.length)];document.getElementById('modal').innerHTML=`<div class="muted">花园一隅</div><h2>一封没有地址的感谢</h2><div class="big-art">${giftIllustration(g,true)}</div><p class="letter">${warmNote}</p><div class="modal-actions"><button class="action" id="thanksDone">收好</button></div>`;document.getElementById('thanksDone').onclick=()=>{closeModal();renderAll()};renderAll();return;}
+ const friendReply=friendThanksReply(g,message);thanksRecord.reply=friendReply;save();document.getElementById('modal').innerHTML=`<div class="muted">回信已经收好</div><h2>${g.source||'朋友'}的回信</h2><div class="big-art">${giftIllustration(g,true)}</div><p class="letter">${friendReply}</p><p class="note">这段来往已经记进「我的故事」。不必每次都写信，想说的时候再说就好。</p><div class="modal-actions"><button class="action" id="thanksDone">收好回信</button></div>`;document.getElementById('thanksDone').onclick=()=>{closeModal();renderAll()};renderAll();};
 }
 function indoorFriendDirectory(){
  const names=new Set();
@@ -1274,6 +1277,7 @@ function indoorReply(friend,kind='message'){
 
 function sendIndoorMessage(friend,text,templateKind=null,templateKey='manual',templateSlot=0){
  if(!text||!text.trim())return;const clean=text.trim();record('indoor_message',`你对${friend.name}说：${clean}`,{name:friend.name,from:'me',messageText:clean});
+ if(templateKey==='invite_garden')return;
  const availability=indoorAvailability(friend);let replyText;
  const chatReplies={
   fox:{chat_time:['我这会儿有空呀！我刚把手边的事放下，能陪你聊几句。','我现在正忙着收尾，等我把最后一点事弄好就来找你。'],chat_call:['可以呀！我把旅行册合上了，现在能好好打个电话。','我现在还抽不开身，等忙完我再给你回话，好吗？'],chat_later:['其实我现在正好有空，不用等到晚一点，我可以陪你聊几句。','谢谢你给我留了余地。我现在还没空，忙完会再来找你。']},
@@ -1296,15 +1300,32 @@ function sendIndoorMessage(friend,text,templateKind=null,templateKey='manual',te
  // 将同一天的消息与回复写入游戏日历，不单独建立记忆库。
  record('indoor_message',`${friend.name}回复：${replyText}`,{name:friend.name,from:'friend',messageText:replyText});
 }
+function resolveIndoorGardenInvite(friend){
+ const modal=document.getElementById('modal');
+ const finish=(title,message,arrived=false)=>{
+  modal.innerHTML=`<div class="muted">花园邀请</div><h2>${indoorEscape(title)}</h2><div class="big-art">${visitorArt(friend,0)}</div><p class="letter">${indoorEscape(message)}</p><div class="modal-actions"><button class="action" id="indoorGardenInviteDone">${arrived?'欢迎它':'回到消息'}</button></div>`;
+  showModal();document.getElementById('indoorGardenInviteDone').onclick=()=>{closeModal();if(arrived)renderAll();openIndoorChat(friend.name)};
+ };
+ if((data.activeVisitors||[]).some(v=>v.name===friend.name)){finish(`${friend.name}已经在花园里了`,`${friend.name}正在花园里做客，不用再邀请一次。`);return;}
+ if((data.travelingVisitorNames||[]).includes(friend.name)){finish(`${friend.name}暂时来不了`,`${friend.name}还在旅行途中，没法赶来花园。它说等回来后再找机会来逛逛。`);return;}
+ if(!gardenFreeVisitorPositions().length){finish('花园暂时没有空位了','花园里已经坐满了，等有空位时再邀请它来逛逛吧。');return;}
+ const accepts=Math.random()<.82;
+ if(!accepts){const story=visitorCopy(friend,'decline');record('visit',`${friend.name}婉拒了花园邀请：${story}`);save();finish(`${friend.name}这次没能来`,story);return;}
+ const arrivedAt=Date.now(),position=gardenFreeVisitorPositions()[0];
+ const visitor={...friend,id:'visitor_'+arrivedAt+'_'+Math.random().toString(36).slice(2,7),arrivedAt,expiresAt:arrivedAt+randomVisitorStayDuration(),sceneLine:visitorCopy(friend,'scene'),scenePosition:position};
+ data.activeVisitors??=[];data.activeVisitors.push(visitor);
+ const story=visitorCopy(friend,'accept');record('visit',story);save();setTimeout(()=>expireGardenVisitors(),Math.max(0,visitor.expiresAt-Date.now()));
+ finish(`${friend.name}答应来花园了`,story,true);
+}
 function openIndoorChat(name){
  const friend=indoorFriendDirectory().find(f=>f.name===name);if(!friend)return;
- const quickTexts=[{text:'你现在方便聊几句吗？',kind:null,key:'chat_time',slot:0},{text:'你这会儿有空打个电话吗？',kind:null,key:'chat_call',slot:0}];
+ const quickTexts=[{text:'你现在方便聊几句吗？',kind:null,key:'chat_time',slot:0},{text:'你这会儿有空打个电话吗？',kind:null,key:'chat_call',slot:0},{text:'有空的话，来花园逛逛吧？',kind:null,key:'invite_garden',slot:0}];
  const draw=()=>{
   const messages=indoorMessages()[name]||[];const log=messages.map(m=>`<div class="chat-bubble ${m.from==='me'?'mine':'theirs'}">${indoorEscape(m.text)}</div>`).join('');
   document.getElementById('modal').innerHTML=`<div class="muted chat-kicker">室内 · 发消息</div><div class="chat-title-row"><span class="chat-avatar">${visitorArt(friend,0)}</span><h2>${indoorEscape(name)}</h2></div><div class="chat-log" id="indoorChatLog">${log||'<p class="muted">你们还没有在这里聊过天。</p>'}</div><div class="quick-replies">${quickTexts.map((t,i)=>`<button type="button" data-chat-template="${i}">${indoorEscape(t.text)}</button>`).join('')}</div><div class="chat-compose"><textarea id="indoorCompose" rows="2" maxlength="500" placeholder="想对它说些什么……"></textarea><button class="action" id="indoorSend">发送</button></div><div class="modal-actions"><button id="littleCallBtn">打电话</button><button id="indoorChatClose">收起聊天</button></div>`;
   document.getElementById('modal').classList.add('chat-modal');
   document.getElementById('indoorChatClose').onclick=()=>{closeModal();renderIndoors();renderCalendar()};
-  let selectedTemplateKind=null,selectedTemplateKey='manual',selectedTemplateSlot=0;const send=()=>{const input=document.getElementById('indoorCompose');const text=input.value.trim();if(!text)return;sendIndoorMessage(friend,text,selectedTemplateKind,selectedTemplateKey,selectedTemplateSlot);selectedTemplateKind=null;selectedTemplateKey='manual';selectedTemplateSlot=0;draw();const logBox=document.getElementById('indoorChatLog');if(logBox)logBox.scrollTop=logBox.scrollHeight;renderIndoors()};
+  let selectedTemplateKind=null,selectedTemplateKey='manual',selectedTemplateSlot=0;const send=()=>{const input=document.getElementById('indoorCompose');const text=input.value.trim();if(!text)return;const isGardenInvite=selectedTemplateKey==='invite_garden';sendIndoorMessage(friend,text,selectedTemplateKind,selectedTemplateKey,selectedTemplateSlot);selectedTemplateKind=null;selectedTemplateKey='manual';selectedTemplateSlot=0;if(isGardenInvite){resolveIndoorGardenInvite(friend);return;}draw();const logBox=document.getElementById('indoorChatLog');if(logBox)logBox.scrollTop=logBox.scrollHeight;renderIndoors()};
   document.getElementById('indoorSend').onclick=send;
   document.querySelectorAll('[data-chat-template]').forEach(b=>b.onclick=()=>{const t=quickTexts[Number(b.dataset.chatTemplate)];const input=document.getElementById('indoorCompose');input.value=t?.text||'';selectedTemplateKind=t?.kind||null;selectedTemplateKey=t?.key||'manual';selectedTemplateSlot=t?.slot||0;/* 只填入文本，不聚焦输入框，避免手机弹出键盘。 */});
   document.getElementById('indoorCompose').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};
